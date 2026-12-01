@@ -1,0 +1,45 @@
+import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+
+const pages = ['home', 'team', 'fieldwork', 'atlas', 'manual', 'access'];
+const input = Object.fromEntries(pages.map(page => [
+  page,
+  resolve(import.meta.dirname, page === 'home' ? 'index.html' : `${page}/index.html`),
+]));
+
+// Cover the first paint while the client bundle initializes. A short timeout
+// gives visitors the page even if the bundle cannot start.
+const openingHead = {
+  name: 'opening-first-paint',
+  transformIndexHtml() {
+    return [
+      {
+        tag: 'style',
+        children: 'html.opening-pending::before{content:"";position:fixed;inset:0;z-index:1000;background:#f2955b}',
+        injectTo: 'head-prepend',
+      },
+      {
+        tag: 'script',
+        children: `
+          try {
+            const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduceMotion && !sessionStorage.getItem('kn1ghts-opening-seen')) {
+              document.documentElement.classList.add('opening-pending');
+              setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1400);
+              for (const href of ['/assets/opening-coast.webp', '/assets/kn1ghts-emblem.webp']) {
+                const artwork = document.createElement('link');
+                artwork.rel = 'preload';
+                artwork.as = 'image';
+                artwork.href = href;
+                document.head.append(artwork);
+              }
+            }
+          } catch {}
+        `,
+        injectTo: 'head-prepend',
+      },
+    ];
+  },
+};
+
+export default defineConfig({ plugins: [openingHead], build: { rollupOptions: { input } } });
