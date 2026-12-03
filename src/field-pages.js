@@ -1,12 +1,33 @@
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
 
-async function api(path, signal, body) {
-  const response = await fetch('/api/' + path, {
+// The trailing slash matches the deployed URLs, so POSTs are not redirected.
+export async function api(path, signal, body) {
+  const response = await fetch('/api/' + path + '/', {
     signal, ...(body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'The request could not be completed.');
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'The site could not complete the request. Try again.');
   return data;
+}
+
+function passkeyProblem(error, mode) {
+  switch (error?.name) {
+    case 'NotAllowedError':
+    case 'AbortError':
+      return mode === 'register'
+        ? 'The passkey prompt closed or timed out. You can try again.'
+        : 'No passkey was used. Check the handle, use the device that holds its passkey, or try again.';
+    case 'InvalidStateError':
+      return mode === 'register'
+        ? 'This device already has a passkey for this site. Log in instead.'
+        : 'This passkey cannot be used here. Try another device or security key.';
+    case 'SecurityError':
+      return 'Your browser rejected this address for passkeys. Open the site at its main https:// address.';
+    case 'NotSupportedError':
+      return 'This device does not support the passkey type the site asked for.';
+    default:
+      return error?.message || 'The passkey request failed. Try again.';
+  }
 }
 
 function onSubmit(form, signal, action) {
@@ -145,21 +166,25 @@ function mountAccount(root, signal) {
     session.hidden = !handle;
     if (handle) session.querySelector('[data-account-greeting]').textContent = 'Signed in as @' + handle;
   }
-  api('account', signal).then(account => show(account.handle)).catch(error => {
+  const submit = form.querySelector('button');
+  api('account', signal).then(account => {
+    show(account.handle);
+    if (account.accounts === false) {
+      submit.disabled = true;
+      status.textContent = 'Accounts are not enabled on this deployment yet. You can still solve the weekly challenge without one.';
+    }
+  }).catch(error => {
     if (!signal.aborted) status.textContent = error.message;
   });
   onSubmit(form, signal, async (data, feedback) => {
-    if (!window.PublicKeyCredential) { feedback.textContent = 'Open the site in a browser with passkey support.'; return; }
+    if (!window.isSecureContext) { feedback.textContent = 'Passkeys need a secure page. Open the site over https:// (or localhost).'; return; }
+    if (!window.PublicKeyCredential) { feedback.textContent = 'This browser does not support passkeys. Try an up-to-date Chrome, Safari, Edge or Firefox.'; return; }
     const { nonce, options } = await api(mode + '/options', signal, data);
     let credential;
     try {
       credential = await (mode === 'register' ? startRegistration : startAuthentication)({ optionsJSON: options });
     } catch (error) {
-      if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
-        feedback.textContent = 'The passkey prompt closed. You can try again.';
-        return;
-      }
-      feedback.textContent = 'Open this Site directly in a passkey-enabled browser and try again.';
+      feedback.textContent = passkeyProblem(error, mode);
       return;
     }
     if (signal.aborted) return;

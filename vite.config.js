@@ -15,7 +15,7 @@ const openingHead = {
     return [
       {
         tag: 'style',
-        children: 'html.opening-pending::before{content:"";position:fixed;inset:0;z-index:1000;background:#f2955b}',
+        children: 'html.opening-pending::before{content:"";position:fixed;inset:0;z-index:1000;background:#f7f5ed}',
         injectTo: 'head-prepend',
       },
       {
@@ -26,13 +26,11 @@ const openingHead = {
             if (!reduceMotion && !sessionStorage.getItem('kn1ghts-opening-seen')) {
               document.documentElement.classList.add('opening-pending');
               setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1400);
-              for (const href of ['/assets/opening-coast.webp', '/assets/kn1ghts-emblem.webp']) {
-                const artwork = document.createElement('link');
-                artwork.rel = 'preload';
-                artwork.as = 'image';
-                artwork.href = href;
-                document.head.append(artwork);
-              }
+              const artwork = document.createElement('link');
+              artwork.rel = 'preload';
+              artwork.as = 'image';
+              artwork.href = '/assets/kn1ghts-emblem.webp';
+              document.head.append(artwork);
             }
           } catch {}
         `,

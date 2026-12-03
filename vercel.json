@@ -9,5 +9,10 @@
       "source": "/api/:endpoint*/",
       "destination": "/api/index/?endpoint=:endpoint*"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "drizzle/**"
+    }
+  }
 }

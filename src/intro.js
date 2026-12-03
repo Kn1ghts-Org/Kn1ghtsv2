@@ -63,7 +63,8 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
   screen.innerHTML = `
     <div class="opening-frame">
       <div class="opening-world" aria-hidden="true">
-        <div class="opening-city-panel"><img class="opening-city" src="/assets/opening-coast.webp" alt="" fetchpriority="high"></div>
+        <div class="opening-paper-panel"></div>
+        <div class="opening-shield"></div>
         <div class="opening-ink-panel"></div>
         <div class="opening-grain"></div>
         <div class="opening-sun"></div>
@@ -179,7 +180,7 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
   motionPreference.addEventListener('change', preferenceChanged);
 
   motion.set(fill, { scaleX: .025 }, 0)
-    .fromTo(find('.opening-city'), { scale: 1.12, xPercent: 2 }, { scale: 1.035, xPercent: -.6, duration: openingLength, ease: 'power1.out' }, 0)
+    .fromTo(find('.opening-shield'), { scale: .82, rotate: -14, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: openingLength, ease: 'power2.out' }, 0)
     .from(find('.opening-ink-panel'), { xPercent: -101, duration: .59, ease: 'power3.out' }, .08)
     .from(find('.opening-sun'), { scale: .72, opacity: 0, duration: 1.05, ease: 'power2.out' }, .09)
     .from(find('.opening-emblem'), { xPercent: 34, yPercent: 8, rotate: 5, scale: 1.11, opacity: 0, duration: 1.22, ease: 'power4.out' }, .25)
