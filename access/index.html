@@ -1,36 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="Sign in to KN1GHTS or request an invitation.">
-  <link rel="icon" href="/assets/mark.png" type="image/png">
-  <title>Access — KN1GHTS</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Log in to your KN1GHTS practice account.">
+  <link rel="icon" href="/assets/mark.png" type="image/png"><title>Log in — KN1GHTS</title>
 </head>
 <body data-page="access" data-barba="wrapper">
   <a class="skip-link" href="#main">Skip to content</a><site-header></site-header>
   <main id="main" data-barba="container" data-barba-namespace="access" tabindex="-1">
-    <section class="access-page section-pad">
-      <div class="access-copy">
-        <div class="section-label kicker"><span class="square-mark"></span> KN1GHTS ACCESS</div>
-        <h1 class="section-title reveal">Step<br> <em>inside.</em></h1>
-        <p>Members sign in to the private KN1GHTS site with their ChatGPT account.</p>
+    <section class="account-page section-pad ">
+      <div class="account-heading">
+        <div class="section-label kicker"><span class="square-mark"></span> KN1GHTS ACCOUNT</div>
+        <h1 class="section-title reveal">Log in<span>.</span></h1>
       </div>
-      <div class="access-stack" data-stagger>
-        <article class="access-card">
-          <div class="access-card-top"><span class="kicker">ALREADY INVITED</span><span class="access-perforation" aria-hidden="true"></span></div>
-          <h2>Sign in.</h2>
-          <p>Use the ChatGPT account associated with your invitation.</p>
-          <a class="press press--ink" href="https://kn1ghts-fieldwork.silversnakexd.chatgpt.site/access/" target="_top" data-barba-prevent>Continue with ChatGPT</a>
-        </article>
-        <article class="access-card access-card--request">
-          <div class="access-card-top"><span class="kicker">NEW VISITOR</span><span class="access-perforation" aria-hidden="true"></span></div>
-          <h2>Request an invite.</h2>
-          <p>Tell the crew who you are and why you'd like access. This opens an email draft for you to send.</p>
-          <a class="press" href="mailto:admin@kn1ghts.org?subject=KN1GHTS%20site%20access&amp;body=Hi%20KN1GHTS%2C%0A%0AMy%20name%3A%0AChatGPT%20account%20email%3A%0AWhy%20I%27d%20like%20access%3A%0A" data-barba-prevent>Draft access request</a>
-        </article>
-      </div>
+      <article class="account-card">
+        <div class="account-links kicker"><a href="/login/" aria-current="page">LOG IN</a><a href="/register/" >REGISTER</a></div>
+        <form data-account-flow="login">
+          <label for="handle">Handle</label>
+          <input id="handle" name="handle" minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{2,23}" required>
+          <p>Use the passkey you created for this handle to access your saved solves.</p>
+          <button class="press">Log in with a passkey</button>
+        </form>
+        <div class="account-session" hidden><p data-account-greeting></p><a href="/weekly-challenge/" class="press">Open weekly challenge</a><button data-signout class="text-link" type="button">Log out</button></div>
+        <p class="form-status" role="status"></p>
+      </article>
     </section>
   </main>
   <site-footer></site-footer><script type="module" src="/src/main.js"></script>

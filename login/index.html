@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Log in to your KN1GHTS practice account.">
+  <link rel="icon" href="/assets/mark.png" type="image/png"><title>Log in — KN1GHTS</title>
+</head>
+<body data-page="login" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a><site-header></site-header>
+  <main id="main" data-barba="container" data-barba-namespace="login" tabindex="-1">
+    <section class="account-page section-pad ">
+      <div class="account-heading">
+        <div class="section-label kicker"><span class="square-mark"></span> KN1GHTS ACCOUNT</div>
+        <h1 class="section-title reveal">Log in<span>.</span></h1>
+      </div>
+      <article class="account-card">
+        <div class="account-links kicker"><a href="/login/" aria-current="page">LOG IN</a><a href="/register/" >REGISTER</a></div>
+        <form data-account-flow="login">
+          <label for="handle">Handle</label>
+          <input id="handle" name="handle" minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{2,23}" required>
+          <p>Use the passkey you created for this handle to access your saved solves.</p>
+          <button class="press">Log in with a passkey</button>
+        </form>
+        <div class="account-session" hidden><p data-account-greeting></p><a href="/weekly-challenge/" class="press">Open weekly challenge</a><button data-signout class="text-link" type="button">Log out</button></div>
+        <p class="form-status" role="status"></p>
+      </article>
+    </section>
+  </main>
+  <site-footer></site-footer><script type="module" src="/src/main.js"></script>
+</body>
+</html>

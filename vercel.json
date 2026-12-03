@@ -1,7 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "trailingSlash": true
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist/client",
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/api/:endpoint*", "destination": "/api/index?endpoint=:endpoint*" }
+  ]
 }

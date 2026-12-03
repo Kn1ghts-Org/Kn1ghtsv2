@@ -16,8 +16,6 @@ GSAP handles the illustrated opening, hero artwork, typography, scroll scenes, a
 
 Competition entries and case files are in `fieldwork/index.html`. Roster copy, public links, and skills are in `team/index.html`.
 
-The public Vercel site links to the private KN1GHTS site for ChatGPT sign-in. The invitation button opens an email draft for visitors to send.
+The hosted site uses its platform's ChatGPT sign-in endpoint. The invitation button opens an email draft, and site owners grant access in hosting settings.
 
 The primary button adapts JasonMep's [Uiverse button](https://uiverse.io/JasonMep/modern-dragon-25), under MIT. See `public/credits.txt` and `public/licenses/`.
-
-The Vercel project builds from the `main` branch and publishes `dist/`. Each page is a separate HTML entry point.

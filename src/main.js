@@ -4,6 +4,9 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
 import './expansion.css';
 import './intro.css';
+import './field-pages.css';
+import './contact.css';
+import './archive.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -15,15 +18,21 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const navigation = [
   { page: 'home', title: 'Home', url: '/', color: '#f78d58' },
-  { page: 'atlas', title: 'CTF Atlas', url: '/atlas/', color: '#abc8fa', primary: true },
   { page: 'team', title: 'Crew', url: '/team/', color: '#a1d9f7', primary: true },
   { page: 'manual', title: 'Field Manual', url: '/manual/', color: '#ffd285', primary: true },
   { page: 'fieldwork', title: 'Fieldwork', url: '/fieldwork/', color: '#f7956b' },
-  { page: 'access', title: 'Access', url: '/access/', color: '#ffad7b', primary: true },
+  { page: 'events', title: 'Events', url: '/events/', color: '#f3a365', primary: true },
+  { page: 'weekly', title: 'Weekly Challenge', url: '/weekly-challenge/', color: '#bdcbff', primary: true },
+  { page: 'contact', title: 'Contact', url: '/contact/', color: '#f5ca9f', primary: true },
+  { page: 'login', title: 'Account', url: '/login/', color: '#f6c198', primary: true },
+  { page: 'register', title: 'Register', url: '/register/', color: '#c9d7ff' },
+  { page: 'guide', title: 'Web CTF Field Guide', url: '/blog/web-ctf-field-guide/', color: '#c9d7ff' },
+  { page: 'security', title: 'Security', url: '/security/', color: '#f6c198' },
 ];
 const wordmark = '<span class="brand-mark" aria-hidden="true"></span><span class="brand-text">KN<span class="brand-digit">1</span>GHTS</span>';
 const socials = '<a href="https://github.com/Kn1ghts-Org">GitHub</a><a href="https://www.linkedin.com/company/kn1ghts">LinkedIn</a>';
 const email = 'admin@kn1ghts.org';
+const currentNav = page => ['access','register'].includes(page) ? 'login' : page;
 
 function bindBrandMotion(element) {
   const digit = element.querySelector('.brand-digit');
@@ -82,7 +91,7 @@ class SiteHeader extends HTMLElement {
 
   update(page) {
     for (const link of this.querySelectorAll('[data-nav]')) {
-      if (link.dataset.nav === page) link.setAttribute('aria-current', 'page');
+      if (link.dataset.nav === page || (link.closest('.top-nav') && link.dataset.nav === currentNav(page))) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
   }
@@ -98,14 +107,15 @@ class SiteFooter extends HTMLElement {
     this.innerHTML = `
       <footer class="site-footer">
         <div class="footer-top">
-          <a class="footer-call" href="mailto:${email}">Get in touch.</a>
+          <a class="footer-call" href="/contact/">Get in touch.</a>
           <div class="footer-links">
             <span class="kicker">FIND KN1GHTS</span>
             ${socials}
             <a href="mailto:${email}">${email}</a>
+            <a href="https://ctftime.org/team/453025">CTFtime roster</a><a href="https://ctftime.org/team/157907">CTFtime results</a>
           </div>
           <nav class="footer-links footer-map" aria-label="Footer">
-            <a href="/fieldwork/">Fieldwork</a><a href="/atlas/">CTF Atlas</a><a href="/access/">Access</a>
+            <a href="/fieldwork/">Fieldwork</a><a href="/fieldwork/#writeups">Writeups</a><a href="/team/">The team</a><a href="/security/">Security disclosure</a><a href="/login/">Account</a>
           </nav>
           <a class="footer-top-link text-link kicker" href="#top">BACK TO TOP</a>
         </div>
@@ -128,6 +138,9 @@ let disposePage;
 const positionMap = new Map();
 const initialRoot = document.querySelector('[data-barba="container"]');
 let pendingCover = false;
+let contactFlight;
+let curtainStyle = 'normal';
+let slideDirection = 1;
 header.update(initialRoot.dataset.barbaNamespace);
 
 function updateBody(root) {
@@ -144,6 +157,8 @@ function unmount() {
 }
 function resetCurtain() {
   gsap.set(curtain, { clearProps: 'visibility' });
+  gsap.set(curtain.children, { clearProps: 'transform,clipPath,borderRadius,transformOrigin' });
+  delete curtain.dataset.motion;
   pendingCover = false;
 }
 
@@ -151,6 +166,29 @@ function animateCurtain(cover) {
   return new Promise(resolve => {
     const [blue, paper] = curtain.children;
     const timeline = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: resolve });
+    if (curtainStyle === 'curl') {
+      if (cover) {
+        gsap.set(blue, { x: 0, y: 0, yPercent: 0, xPercent: 105 });
+        gsap.set(paper, { transformPerspective: 1050, x: 0, y: 0, yPercent: 0, xPercent: 108, rotateY: -53, transformOrigin: 'right center', borderRadius: '48% 0 0 48% / 60% 0 0 60%' });
+        timeline.to(blue, { xPercent: 0, duration: .43 }, .05)
+          .to(paper, { xPercent: 0, rotateY: 0, borderRadius: 0, duration: .58 }, 0);
+      } else {
+        timeline.to(paper, { xPercent: -106, rotateY: 52, transformOrigin: 'left center', borderRadius: '0 45% 45% 0 / 0 62% 62% 0', duration: .6 }, 0)
+          .to(blue, { xPercent: -103, duration: .48 }, .1);
+      }
+      return;
+    }
+    if (curtainStyle === 'slide') {
+      if (cover) {
+        gsap.set([blue, paper], { x: 0, y: 0, yPercent: 0, xPercent: slideDirection * 104 });
+        timeline.to(blue, { xPercent: 0, duration: .33 }, 0)
+          .to(paper, { xPercent: 0, duration: .42 }, .045);
+      } else {
+        timeline.to(paper, { xPercent: slideDirection * -104, duration: .41 }, 0)
+          .to(blue, { xPercent: slideDirection * -104, duration: .38 }, .065);
+      }
+      return;
+    }
     if (cover) {
       gsap.set([blue, paper], { x: 0, y: 0, yPercent: 101 });
       timeline.to(blue, { yPercent: 0, duration: .37 }, 0)
@@ -164,6 +202,8 @@ function animateCurtain(cover) {
 function scrollDestination(data) {
   const root = data.next.container;
   const url = new URL(data.next.url.href, location.origin);
+  // Barba replaces the destination with the fetch response URL, which omits the fragment.
+  if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) url.hash = location.hash;
   const restored = positionMap.get(url.href);
   if ((data.trigger === 'back' || data.trigger === 'forward') && restored !== undefined) {
     window.scrollTo(0, restored);
@@ -195,21 +235,43 @@ barba.init({
       if (!motionPreference.matches) {
         const path = new URL(data.next.url.href, location.origin).pathname.replace(/\/?$/, '/');
         const route = navigation.find(item => item.url === path);
+        if (path === '/contact/') {
+          try {
+            const { makeContactFlight } = await import('./contact-orbit.js');
+            contactFlight = makeContactFlight(gsap, navigation, data.current.container);
+            await contactFlight.cover();
+          } catch {
+            contactFlight = undefined;
+          }
+        }
+        const accountPaths = ['/login/', '/register/', '/access/'];
+        curtainStyle = path === '/events/' ? 'curl' : accountPaths.includes(path) ? 'slide' : 'normal';
+        slideDirection = path === '/register/' ? 1 : -1;
+        if (curtainStyle !== 'normal') curtain.dataset.motion = curtainStyle;
         curtain.querySelector('.curtain-title').textContent = route?.title ?? 'KN1GHTS';
         curtain.style.setProperty('--curtain-ink', route?.color ?? '#f78d58');
-        pendingCover = true;
-        gsap.set(curtain, { visibility: 'visible' });
-        await animateCurtain(true);
+        if (!contactFlight) {
+          pendingCover = true;
+          gsap.set(curtain, { visibility: 'visible' });
+          await animateCurtain(true);
+        }
       }
       unmount();
       data.current.container.hidden = true;
+      if (contactFlight) gsap.set(data.current.container, { clearProps: 'transform,transformOrigin' });
     },
     beforeEnter(data) {
       updateBody(data.next.container);
       scrollDestination(data);
-      mount(data.next.container);
+      if (!contactFlight) mount(data.next.container);
     },
     async enter(data) {
+      if (contactFlight) {
+        const flight = contactFlight;
+        contactFlight = undefined;
+        await flight.uncover(data.next.container);
+        mount(data.next.container, { settled: true });
+      }
       if (pendingCover) {
         await animateCurtain(false);
         resetCurtain();

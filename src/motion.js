@@ -1,3 +1,5 @@
+import { mountContact } from './contact.js';
+import { mountFieldPages } from './field-pages.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { mountNetwork } from './network.js';
@@ -103,6 +105,13 @@ function animateSections(root, gsap, signal, splits) {
       scrollTrigger: { trigger: element, start: 'top 96%', once: true },
     });
   }
+  const seasonStats = root.querySelector('.season-stats');
+  if (seasonStats) {
+    gsap.from(seasonStats.querySelectorAll('dd span'), {
+      yPercent: 110, duration: .76, stagger: .11, ease: 'power4.out', clearProps: 'transform',
+      scrollTrigger: { trigger: seasonStats, start: 'top 88%', once: true },
+    });
+  }
   for (const item of root.querySelectorAll('.case')) {
     item.addEventListener('toggle', () => {
       if (item.open) gsap.fromTo(item.querySelector('.case-content'), { y: -7, opacity: .25 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out', overwrite: true });
@@ -118,20 +127,20 @@ function animateSections(root, gsap, signal, splits) {
   }
 }
 
-export function mountPage(root, gsap, reduceMotion, { matchOpening = false } = {}) {
+export function mountPage(root, gsap, reduceMotion, { matchOpening = false, settled = false } = {}) {
   const controller = new AbortController();
   const { signal } = controller;
   const splits = [];
+  mountFieldPages(root, signal);
+  mountContact(root, gsap, signal, reduceMotion);
   const context = gsap.context(() => {
     for (const section of root.querySelectorAll('.water-section')) mountWater(section, gsap, reduceMotion, signal);
-    const network = root.querySelector('.network--page');
-    if (network) mountNetwork(network, { signal });
     if (root.dataset.barbaNamespace === 'home') {
       animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening);
       animateAtlas(root, gsap, reduceMotion, signal);
     }
     if (!reduceMotion) {
-      animateSections(root, gsap, signal, splits);
+      if (!settled) animateSections(root, gsap, signal, splits);
       const footer = document.querySelector('.footer-wordmark');
       gsap.from(footer.children, {
         yPercent: 42, opacity: .28, duration: .68, stagger: .034, ease: 'power3.out', clearProps: 'transform,opacity',

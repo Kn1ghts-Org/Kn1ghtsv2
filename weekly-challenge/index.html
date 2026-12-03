@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Solve the KN1GHTS weekly practice challenge.">
+  <link rel="icon" href="/assets/mark.png" type="image/png"><title>Weekly Challenge — KN1GHTS</title>
+</head>
+<body data-page="weekly" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a><site-header></site-header>
+  <main id="main" data-barba="container" data-barba-namespace="weekly" tabindex="-1">
+    <section class="weekly-head section-pad" aria-labelledby="weekly-title">
+      <div class="section-label kicker"><span class="square-mark"></span> KN1GHTS PRACTICE</div>
+      <h1 id="weekly-title" class="section-title reveal">Weekly<br><em>Challenge.</em></h1>
+    </section>
+    <section class="weekly-board section-pad" aria-label="This week’s challenge">
+      <article class="signal-docket">
+        <div class="docket-top kicker"><span>CURRENT CHALLENGE</span><span data-solved hidden>SOLVED</span></div>
+        <h2 data-challenge-title class="mini-heading">Loading challenge…</h2>
+        <p data-challenge-description></p>
+        <div class="evidence-panel" hidden><span class="kicker">EVIDENCE</span><pre data-evidence></pre><button class="text-link" type="button" data-evidence-download>Download text file</button></div>
+        <form class="flag-form" hidden>
+          <label for="flag">Your flag</label>
+          <div><input id="flag" name="flag" placeholder="kn1ghts{…}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="90" required><button class="press">Check flag</button></div>
+          <p class="form-status" role="status"></p>
+        </form>
+        <p data-save-note hidden><a class="text-link" href="/login/">Log in to save your solve</a></p>
+      </article>
+      <details class="editor-panel" data-weekly-editor hidden>
+        <summary>Publish a weekly challenge</summary>
+        <form data-publish-weekly>
+          <label>Title<input name="title" maxlength="100" required></label>
+          <label>Flag<input name="flag" maxlength="90" placeholder="kn1ghts{answer}" required></label>
+          <label class="full-field">Prompt<textarea name="description" maxlength="1400" rows="3" required></textarea></label>
+          <label class="full-field">Evidence<textarea name="evidence" maxlength="4000" rows="4" required></textarea></label>
+          <label class="full-field">Or load evidence from a text file<input type="file" accept=".txt,text/plain" data-evidence-file></label>
+          <button class="press">Publish challenge</button><p class="form-status" role="status"></p>
+        </form>
+      </details>
+    </section>
+  </main>
+  <site-footer></site-footer><script type="module" src="/src/main.js"></script>
+</body>
+</html>

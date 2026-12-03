@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build"
+    "build": "vite build && node scripts/build-worker.mjs",
+    "build:vercel": "vite build"
   },
   "dependencies": {
     "@barba/core": "2.10.3",
     "@fontsource-variable/archivo": "5.2.8",
     "@fontsource/ibm-plex-mono": "5.2.7",
+    "@simplewebauthn/browser": "13.2.2",
+    "@simplewebauthn/server": "13.2.2",
     "gsap": "3.13.0",
     "three": "0.178.0"
   },

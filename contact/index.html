@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Get in touch with KN1GHTS about events, challenges, or working together.">
+  <link rel="icon" href="/assets/mark.png" type="image/png"><title>Contact — KN1GHTS</title>
+</head>
+<body data-page="contact" data-barba="wrapper">
+  <a class="skip-link" href="#main">Skip to content</a><site-header></site-header>
+  <main id="main" data-barba="container" data-barba-namespace="contact" tabindex="-1">
+    <section class="contact-desk section-pad" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <div class="section-label kicker"><span class="square-mark"></span> CONTACT KN1GHTS</div>
+        <h1 id="contact-title" class="section-title reveal">Drop us<br><em>a line.</em></h1>
+        <p>A challenge, a collaboration, or a question. Leave us a message. For event invitations, include the details in the form.</p>
+        <div class="contact-workshop" data-workshop aria-hidden="true">
+          <div class="workshop-fallback">
+            <div class="toy-ground"></div>
+            <div class="toy-board"><b></b><b></b><b></b></div>
+            <div class="toy toy--blue"><span class="toy-plume"></span><span class="toy-head"><i></i><i></i></span><span class="toy-body"></span><span class="toy-foot"></span><span class="toy-foot"></span><span class="toy-slip"></span></div>
+            <div class="toy toy--orange"><span class="toy-plume"></span><span class="toy-head"><i></i><i></i></span><span class="toy-body"></span><span class="toy-foot"></span><span class="toy-foot"></span><span class="toy-slip"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-sheet">
+        <div class="contact-sheet-head"><h2>Let’s talk.</h2><span class="contact-stamp" aria-hidden="true">K<span>1</span></span></div>
+        <form class="contact-form" data-contact-form>
+          <div class="contact-fields">
+            <label>Your name <input name="name" autocomplete="name" maxlength="100" placeholder="Name" required></label>
+            <label>Your email <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+          </div>
+          <label>What’s it about?
+            <select name="topic" required>
+              <option value="">Choose a topic</option><option value="event">CTFs and events</option><option value="challenge">Challenge feedback</option><option value="collaboration">Collaboration</option><option value="other">Something else</option>
+            </select>
+          </label>
+          <label>Your message <textarea name="message" rows="5" minlength="10" maxlength="2000" placeholder="What are you working on?" required></textarea></label>
+          <div class="contact-submit"><button class="press">Send message</button><a class="text-link kicker" href="mailto:admin@kn1ghts.org">EMAIL US DIRECTLY</a></div>
+          <p class="contact-status form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="contact-inbox section-pad" data-contact-inbox aria-labelledby="inbox-title" hidden>
+      <h2 id="inbox-title" class="mini-heading">Contact inbox</h2><div data-inbox-items></div>
+    </section>
+  </main>
+  <site-footer></site-footer><script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796310960000,
+      "tag": "0000_kn1ghts_account",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796311800000,
+      "tag": "0001_contact_inbox",
+      "breakpoints": true
+    }
+  ]
+}

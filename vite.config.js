@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-const pages = ['home', 'team', 'fieldwork', 'atlas', 'manual', 'access'];
+const pages = ['home', 'team', 'fieldwork', 'manual', 'access', 'events', 'weekly-challenge', 'login', 'register', 'contact', 'security', 'blog/web-ctf-field-guide'];
 const input = Object.fromEntries(pages.map(page => [
   page,
   resolve(import.meta.dirname, page === 'home' ? 'index.html' : `${page}/index.html`),
@@ -42,4 +42,12 @@ const openingHead = {
   },
 };
 
-export default defineConfig({ plugins: [openingHead], build: { rollupOptions: { input } } });
+const devApi = {
+  name: 'kn1ghts-local-api',
+  async configureServer(server) {
+    const { useLocalApi } = await import('./server/local.js');
+    useLocalApi(server);
+  },
+};
+
+export default defineConfig({ plugins: [openingHead, devApi], build: { outDir: 'dist/client', rollupOptions: { input } } });

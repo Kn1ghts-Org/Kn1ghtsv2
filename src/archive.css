@@ -1,0 +1,88 @@
+.season-record {
+  --ledger-ink: #211c17;
+  --ledger-rule: #5e41394d;
+  padding-block: clamp(3.75rem,8vw,8rem);
+  color: var(--ledger-ink);
+  background: #f7d3ad;
+}
+.season-record .section-title { font-size: clamp(3.1rem,9.55vw,10rem); word-spacing: .075em; }
+.season-record .section-title em, .recruitment-note h2 em { color: #982d19; }
+.season-record .section-top { flex-wrap: wrap; }
+.season-ledger {
+  display: grid; grid-template-columns: minmax(0,1.75fr) minmax(14rem,1fr);
+  gap: clamp(2rem,5vw,6rem); margin-top: clamp(1.5rem,5vw,4rem);
+}
+.season-wins { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ledger-rule); }
+.season-wins li { border-bottom: 1px solid var(--ledger-rule); }
+.season-wins a {
+  display: grid; align-items: center; grid-template-columns: 2.15em minmax(0,1fr); gap: .5em;
+  padding-block: .48em; font-weight: 810; font-size: clamp(1.28rem,3vw,3.4rem); line-height: 1.03; letter-spacing: -.045em;
+}
+.season-wins a:hover, .archive-note h3 a:hover { color: #8e2c1a; }
+.season-rank {
+  padding: .5em .25em; border: 1px solid currentColor; font: 500 .46em/1 var(--mono);
+  color: #8d2a17; text-transform: uppercase; text-align: center;
+}
+.season-stats { display: grid; grid-template-columns: 1fr; margin: 0; border-block: 1px solid var(--ledger-rule); }
+.season-stats > div { display: grid; align-content: center; gap: .45em; padding-block: 1rem; }
+.season-stats > div + div { border-top: 1px solid var(--ledger-rule); }
+.season-stats dt { font: 500 .8rem/1.25 var(--mono); }
+.season-stats dd { overflow: hidden; margin: 0; font-size: clamp(2rem,4.9vw,5.6rem); line-height: .98; font-weight: 865; letter-spacing: -.07em; }
+.season-stats dd span { display: block; padding-right: .1em; font-variant-numeric: tabular-nums; }
+.season-source { margin-top: 1.25rem; }
+.archive-standfirst { max-width: 54ch; line-height: 1.55; font-size: clamp(1.06rem,1.35vw,1.2rem); margin-top: 1rem; }
+.recruitment-note {
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 1.4rem; align-items: end;
+  background: #f6d3b8; padding-block: clamp(2.6rem,6vw,5.6rem);
+}
+.recruitment-note h2 {
+  margin-top: .25em; padding: .04em 0; font-size: clamp(2.65rem,6.45vw,7.2rem);
+  line-height: .89; font-weight: 860; letter-spacing: -.065em;
+}
+.recruitment-note > div:last-child { max-width: 27rem; }
+.recruitment-note div > p:not(.kicker) { margin-bottom: 1.2rem; line-height: 1.5; }
+.roster-cards .member h3 { font-size: clamp(1.75rem,2.9vw,3.65rem); overflow-wrap: anywhere; }
+.roster-cards .member p { overflow-wrap: anywhere; }
+.result-table tbody th { vertical-align: top; }
+.result-table tbody td { vertical-align: middle; }
+.result-table .result-note { max-width: 55ch; font-size: clamp(.96rem,1.2vw,1.12rem); font-weight: 455; letter-spacing: 0; line-height: 1.43; margin-top: .42rem; }
+.field-nav { flex-wrap: wrap; }
+.field-writeups { padding-block: clamp(3.5rem,7vw,7.5rem); background: #ffe4ba; }
+.field-writeups .section-title em { color: #a03620; }
+.archive-note-list { margin-top: 2rem; border-top: 1px solid #46301865; }
+.archive-note {
+  display: grid; grid-template-columns: minmax(7rem,.65fr) minmax(0,2.4fr) minmax(8rem,.75fr); gap: 1rem; align-items: start;
+  padding-block: 1.4rem; border-bottom: 1px solid #46301865;
+}
+.archive-note h3 { font-size: clamp(1.45rem,3.2vw,3.35rem); line-height: 1; font-weight: 825; letter-spacing: -.055em; }
+.archive-note p { max-width: 59ch; margin-top: .62rem; line-height: 1.47; }
+.archive-note .archive-tags { color: #5f4633; }
+.archive-heading {
+  padding-block: calc(var(--nav-height) + clamp(2.5rem,6vw,6rem)) clamp(2.2rem,5vw,5rem);
+  background: #e0e8ff;
+}
+.archive-heading--security { background: #f6d3b8; }
+.archive-heading .section-title em { color: var(--blue); }
+.archive-heading > p:last-child { max-width: 53ch; line-height: 1.45; font-size: clamp(1.08rem,1.5vw,1.35rem); }
+.archive-reading {
+  display: grid; grid-template-columns: minmax(9rem,.62fr) minmax(0,2.2fr);
+  gap: clamp(1.4rem,5vw,5rem); padding-block: clamp(2.4rem,6vw,6.2rem);
+}
+.archive-byline { display: grid; align-content: start; gap: .7rem; }
+.archive-article { max-width: 66ch; font-size: clamp(1.05rem,1.46vw,1.26rem); line-height: 1.57; }
+.archive-article h2 { margin-block: 1em .26em; font-size: clamp(1.7rem,3vw,3.2rem); line-height: .98; letter-spacing: -.045em; }
+.archive-article h2:first-child { margin-top: 0; }
+.archive-article p + p { margin-top: 1em; }
+.archive-article ul { margin: .4em 0 1.2em; padding-left: 1.2em; list-style: disc; }
+.archive-article a { text-decoration: underline; text-underline-offset: .15em; }
+.archive-article a.text-link { text-decoration: none; margin-top: 1rem; }
+
+@media (max-width: 700px) {
+  .season-ledger, .recruitment-note, .archive-reading { grid-template-columns: 1fr; }
+  .season-stats { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; }
+  .season-stats > div { align-content: space-between; }
+  .season-stats > div + div { border-top: 0; border-left: 1px solid var(--ledger-rule); padding-left: .55rem; }
+  .season-stats dt { font-size: .72rem; }
+  .season-stats dd { font-size: clamp(1.22rem,5.1vw,2.4rem); }
+  .archive-note { grid-template-columns: 1fr; gap: .65rem; }
+}
