@@ -5,6 +5,9 @@
   "outputDirectory": "dist/client",
   "trailingSlash": true,
   "rewrites": [
-    { "source": "/api/:endpoint*", "destination": "/api/index?endpoint=:endpoint*" }
+    {
+      "source": "/api/:endpoint*/",
+      "destination": "/api/index/?endpoint=:endpoint*"
+    }
   ]
 }
