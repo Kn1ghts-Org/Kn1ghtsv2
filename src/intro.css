@@ -28,20 +28,31 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   isolation: isolate;
-  background: #f2955b;
+  background: #f7f5ed;
 }
-.opening-city-panel, .opening-ink-panel, .opening-grain {
+.opening-paper-panel, .opening-ink-panel, .opening-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.opening-city-panel { overflow: hidden; background: linear-gradient(#fccd88,#eb7b49 70%,#23498e); }
-.opening-city { width: 100%; height: 100%; object-fit: cover; object-position: 63% 50%; display: block; }
-.opening-city-panel::after {
-  content: '';
+.opening-paper-panel { background: radial-gradient(ellipse at 70% 48%, #fffdf6 0, #f7f5ed 46%, #ece4cf 100%); }
+/* Concentric rings and spokes of a hoplite shield behind the emblem. */
+.opening-shield {
+  --shield-x: 71.5%;
+  --shield-y: 50%;
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, #ffb87700 56%, #091f6391 92%, #091d43ad);
+  z-index: 1;
+  left: var(--shield-x);
+  top: var(--shield-y);
+  width: min(118vh, 92vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle, transparent 0 calc(6.5% - 1px), #8c231a2e calc(6.5% - 1px) 6.5%),
+    repeating-conic-gradient(from 4deg, #b9382614 0 2.5deg, transparent 2.5deg 15deg);
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
 }
 .opening-ink-panel {
   background: #1c3690;
@@ -69,9 +80,8 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
   width: clamp(10rem, 27vw, 31rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #ffe3a8;
-  mask-image: linear-gradient(black 67%, transparent 100%);
-  opacity: .69;
+  background: radial-gradient(circle, #f1b48f 0, #f1b48f00 70%);
+  opacity: .55;
 }
 .opening-emblem {
   position: absolute;
@@ -90,7 +100,7 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
   position: absolute;
   z-index: 6;
   inset: clamp(.7rem, 1.7vw, 2rem);
-  border: 1px solid #fff1ce77;
+  border: 1px solid #1224514d;
   pointer-events: none;
 }
 .opening-top, .opening-bottom {
@@ -106,7 +116,7 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
   justify-content: space-between;
   gap: 1rem;
 }
-.opening-place { display: inline-flex; gap: .52rem; align-items: center; }
+.opening-place { display: inline-flex; gap: .52rem; align-items: center; padding: .4rem .6rem; background: #122451; }
 .opening-place::before { content: ''; width: .67rem; aspect-ratio: 1; background: #ffad5c; transform: rotate(45deg); }
 .opening-skip {
   color: #fff4d8;
@@ -193,11 +203,11 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
 }
 
 @media (max-width: 700px) and (orientation: portrait) {
-  .opening-city { object-position: 68% center; }
+  .opening-shield { --shield-x: 62%; --shield-y: 36%; width: 135vw; }
   .opening-ink-panel { clip-path: polygon(0 0, 22% 0, 58% 40%, 73% 100%, 0 100%); }
-  .opening-sun { top: 15%; width: 62vw; right: 7%; }
-  .opening-emblem { height: 61%; right: -17%; bottom: 12%; }
-  .opening-copy { top: auto; bottom: 17%; transform: none; }
+  .opening-sun { top: 12%; width: 62vw; right: 7%; }
+  .opening-emblem { height: min(50%, 108vw); top: 10%; bottom: auto; right: -17%; }
+  .opening-copy { top: auto; bottom: 14%; transform: none; }
   .opening-title { font-size: clamp(3rem, 18vw, 7.75rem); }
   .opening-tagline { font-size: clamp(1.35rem, 5.2vw, 2.4rem); }
   .opening-top { top: max(1.35rem, env(safe-area-inset-top)); }

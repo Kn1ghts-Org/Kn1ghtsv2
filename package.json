@@ -12,12 +12,13 @@
     "@barba/core": "2.10.3",
     "@fontsource-variable/archivo": "5.2.8",
     "@fontsource/ibm-plex-mono": "5.2.7",
-    "@simplewebauthn/browser": "13.2.2",
-    "@simplewebauthn/server": "13.2.2",
+    "@libsql/client": "0.18.0",
+    "@simplewebauthn/browser": "13.3.0",
+    "@simplewebauthn/server": "13.3.3",
     "gsap": "3.13.0",
     "three": "0.178.0"
   },
   "devDependencies": {
-    "vite": "7.2.2"
+    "vite": "7.3.8"
   }
 }

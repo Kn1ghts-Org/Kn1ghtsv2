@@ -1,12 +1,10 @@
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
 import { serveApi } from './api.js';
+import { migrations } from './migrations.js';
 
 export function useLocalApi(server) {
   const sqlite = new DatabaseSync(':memory:');
-  for (const file of ['0000_kn1ghts_account.sql', '0001_contact_inbox.sql']) {
-    sqlite.exec(readFileSync(new URL('../drizzle/' + file, import.meta.url), 'utf8'));
-  }
+  for (const { statements } of migrations) for (const sql of statements) sqlite.exec(sql);
   function statement(sql, values = []) {
     const query = sqlite.prepare(sql);
     return {
@@ -37,7 +35,11 @@ export function useLocalApi(server) {
       method, headers, ...(method === 'POST' ? { body: incoming, duplex: 'half' } : {}),
     });
     try {
-      const response = await serveApi(request, { DB });
+      const response = await serveApi(request, {
+        DB,
+        KN1GHTS_EDITOR_HANDLES: process.env.KN1GHTS_EDITOR_HANDLES,
+        clientAddress: () => incoming.socket.remoteAddress,
+      });
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
       outgoing.end(Buffer.from(await response.arrayBuffer()));
     } catch (error) { next(error); }

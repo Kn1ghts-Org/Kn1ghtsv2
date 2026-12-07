@@ -11,7 +11,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/api/')) {
-      try { return await serveApi(request, env); }
+      try { return await serveApi(request, { ...env, clientAddress: incoming => incoming.headers.get('CF-Connecting-IP') }); }
       catch (error) {
         console.error('KN1GHTS API', url.pathname, error.message);
         return Response.json({ error: 'The site could not complete the request. Try again.' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });

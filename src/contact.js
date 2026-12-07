@@ -10,7 +10,7 @@ function node(tag, text) {
 }
 
 async function renderInbox(root, signal) {
-  const response = await fetch('/api/contact/inbox', { signal });
+  const response = await fetch('/api/contact/inbox/', { signal });
   if (!response.ok) return;
   const { messages } = await response.json();
   const board = root.querySelector('[data-contact-inbox]');
@@ -42,11 +42,11 @@ export function mountContact(root, gsap, signal, reduced) {
     status.classList.remove('is-sent');
     id ??= crypto.randomUUID();
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('/api/contact/', {
         method: 'POST', signal, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, ...Object.fromEntries(new FormData(form)) }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error ?? 'The message could not be sent.');
       form.reset();
       id = undefined;
@@ -58,7 +58,7 @@ export function mountContact(root, gsap, signal, reduced) {
     } finally { button.disabled = false; }
   }, { signal });
   form.addEventListener('input', () => { if (!button.disabled) id = undefined; }, { signal });
-  fetch('/api/account', { signal }).then(response => response.ok ? response.json() : null)
+  fetch('/api/account/', { signal }).then(response => response.ok ? response.json() : null)
     .then(account => { if (account?.editor) return renderInbox(root, signal); }).catch(() => {});
   import('./contact-workshop.js').then(({ startWorkshop }) => {
     if (!signal.aborted) startWorkshop(desk, gsap, signal, reduced);

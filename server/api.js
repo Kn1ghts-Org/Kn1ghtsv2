@@ -27,10 +27,12 @@ const base64 = bytes => btoa(String.fromCharCode(...bytes));
 const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
 const clean = (value, size) => typeof value === 'string' ? value.trim().slice(0, size) : '';
 
-function editor(request, env) {
-  const identity = request.headers.get('oai-authenticated-user-email')?.toLowerCase();
-  return Boolean(env.KN1GHTS_EDITOR_EMAIL && identity && identity === env.KN1GHTS_EDITOR_EMAIL.toLowerCase() &&
-    request.headers.get('oai-authenticated-user-id'));
+// Editors are passkey accounts listed in KN1GHTS_EDITOR_HANDLES (comma-separated).
+// Register the handle first, then add it to the list, so nobody else can claim it.
+function isEditor(account, env) {
+  if (!account) return false;
+  const handles = String(env.KN1GHTS_EDITOR_HANDLES ?? '').toLowerCase().split(',').map(handle => handle.trim()).filter(Boolean);
+  return handles.includes(account.handle);
 }
 
 function cookie(request, value, maxAge) {
@@ -143,19 +145,22 @@ async function currentChallenge(db) {
 
 export async function serveApi(request, env) {
   if (!env.DB) return problem('The site database is unavailable.', 503);
-  const { pathname, origin } = new URL(request.url);
+  const url = new URL(request.url);
+  const { origin } = url;
+  const pathname = url.pathname.replace(/\/+$/, '');
   const db = env.DB;
+  const editor = async () => isEditor(await currentAccount(request, db), env);
   if (request.method === 'GET') {
     if (pathname === '/api/account') {
       const account = await currentAccount(request, db);
-      return json({ handle: account?.handle ?? null, editor: editor(request, env) });
+      return json({ handle: account?.handle ?? null, editor: isEditor(account, env), accounts: true });
     }
     if (pathname === '/api/events') {
       const { results } = await db.prepare('SELECT * FROM events WHERE starts >= ? ORDER BY starts ASC LIMIT 40').bind(Date.now()).all();
       return json({ events: results });
     }
     if (pathname === '/api/contact/inbox') {
-      if (!editor(request, env)) return problem('Editor access is required.', 403);
+      if (!await editor()) return problem('Editor access is required.', 403);
       const { results } = await db.prepare('SELECT id, name, email, topic, message, sent FROM contact_messages ORDER BY sent DESC LIMIT 50').all();
       return json({ messages: results });
     }
@@ -182,7 +187,7 @@ export async function serveApi(request, env) {
       !['event', 'challenge', 'collaboration', 'other'].includes(topic)) {
       return problem('Enter a name, valid email, topic and a message of at least 10 characters.');
     }
-    const principal = request.headers.get('oai-authenticated-user-id') ?? request.headers.get('CF-Connecting-IP') ?? email.toLowerCase();
+    const principal = (await currentAccount(request, db))?.id ?? env.clientAddress?.(request) ?? email.toLowerCase();
     const author = await digest('contact:' + principal);
     const now = Date.now();
     const accepted = await db.prepare(
@@ -207,7 +212,7 @@ export async function serveApi(request, env) {
     if (account) await db.prepare('INSERT OR IGNORE INTO solves VALUES (?, ?, ?)').bind(account.id, challenge.id, Date.now()).run();
     return json({ correct: true, saved: Boolean(account) });
   }
-  if (!editor(request, env)) return problem('Editor access is required.', 403);
+  if (!await editor()) return problem('Editor access is required.', 403);
   if (pathname === '/api/events') {
     const title = clean(body.title, 100), venue = clean(body.venue, 100), description = clean(body.description, 1200);
     const link = clean(body.link, 500), starts = Number(body.starts);
@@ -230,7 +235,7 @@ export async function serveApi(request, env) {
   return problem('Page not found.', 404);
 }
 
-// The Vercel project serves public practice without the private Sites database.
+// Used when no database is configured: public practice only, no accounts.
 export async function servePublicApi(request) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/, '');
@@ -238,7 +243,7 @@ export async function servePublicApi(request) {
     ? url.searchParams.get('endpoint')?.replace(/\/$/, '')
     : path.slice('/api/'.length);
   if (request.method === 'GET') {
-    if (endpoint === 'account') return json({ handle: null, editor: false });
+    if (endpoint === 'account') return json({ handle: null, editor: false, accounts: false });
     if (endpoint === 'events') return json({ events: [] });
     if (endpoint === 'weekly') {
       const { flag, ...challenge } = starter;
@@ -255,7 +260,7 @@ export async function servePublicApi(request) {
     }
     if (endpoint === 'contact') return problem('Use Email us directly to send a message from this site.', 503);
     if (/^(login|register)\/(options|verify)$/.test(endpoint ?? '')) {
-      return problem('Passkey accounts are available on the private KN1GHTS site.', 503);
+      return problem('Accounts are not enabled on this deployment yet.', 503);
     }
   }
   return problem('Page not found.', 404);
