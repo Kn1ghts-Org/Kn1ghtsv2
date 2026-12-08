@@ -1,6 +1,6 @@
 const storageKey = 'kn1ghts-opening-seen';
-const openingLength = 2.9;
-const latestExit = 4200;
+const openingLength = 2.05;
+const latestExit = 2700;
 
 function hasSeenOpening() {
   try {
@@ -71,14 +71,12 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
       </div>
       <div class="opening-border" aria-hidden="true"></div>
       <img class="opening-emblem" src="/assets/kn1ghts-emblem.webp" alt="" fetchpriority="high">
-      <div class="opening-top"><span class="opening-place kicker">CHENNAI, INDIA</span><button class="opening-skip kicker" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button></div>
+      <div class="opening-top"><button class="opening-skip kicker" type="button" autofocus>Skip intro <span aria-hidden="true">↗</span></button></div>
       <div class="opening-copy">
-        <span class="opening-line kicker">CAPTURE THE FLAG</span>
         <div class="opening-title" aria-label="KN1GHTS"><span>KN</span><span class="opening-digit">1</span><span>GHTS</span></div>
         <span class="opening-tagline">Break the pattern.</span>
       </div>
       <div class="opening-bottom">
-        <span class="opening-status kicker" aria-hidden="true">Opening titles</span>
         <div class="opening-track" aria-hidden="true"><span class="opening-fill"></span></div>
       </div>
     </div>`;
@@ -101,6 +99,8 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
   let handoff;
   let handoffTimer;
   let matched = false;
+  let finishOpening;
+  const openingFinished = new Promise(resolve => { finishOpening = resolve; });
 
   function recoverFocus(shouldFocus) {
     if (settled) return;
@@ -111,6 +111,7 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
     motionPreference.removeEventListener('change', preferenceChanged);
     screen.close();
     screen.remove();
+    finishOpening();
     if (shouldFocus && destination.isConnected) destination.focus({ preventScroll: true });
   }
 
@@ -126,7 +127,7 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
 
     if (skipped || motionPreference.matches) {
       recoverFocus(skipped);
-      onEnter();
+      onEnter({ openingFinished });
       return;
     }
 
@@ -137,28 +138,27 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
       window.scrollY < 8 && heroBounds?.width && heroBounds?.height);
     const landing = matched ? matchEmblem(openingEmblem, heroEmblem) : null;
     if (landing) gsap.set(heroEmblem, { opacity: 0 });
-    onEnter({ matchOpening: matched });
+    onEnter({ matchOpening: matched, openingFinished });
 
     if (heroBounds && landing) {
       const originX = heroBounds.left + heroBounds.width * .53;
       const originY = heroBounds.top + heroBounds.height * .42;
       gsap.set(world, { transformOrigin: `${originX}px ${originY}px` });
     }
-    find('.opening-status').textContent = 'Entering KN1GHTS';
     handoff = gsap.timeline({ onComplete: () => recoverFocus(false) })
       .to(fill, { scaleX: 1, duration: .16, ease: 'power2.out' }, 0)
       .to(find('.opening-copy'), { x: -28, scale: 1.07, opacity: 0, duration: .43, ease: 'power2.in' }, 0)
       .to([find('.opening-top'), find('.opening-bottom'), find('.opening-border')], { opacity: 0, duration: .34, ease: 'power1.inOut' }, .12)
-      .to(world, { scale: 1.28, duration: .94, ease: 'power2.inOut' }, 0)
-      .to(world, { opacity: 0, duration: .72, ease: 'power2.inOut' }, .16);
+      .to(world, { scale: 1.28, duration: .74, ease: 'power2.inOut' }, 0)
+      .to(world, { opacity: 0, duration: .64, ease: 'power2.inOut' }, .10);
 
     if (landing) {
       gsap.set(openingEmblem, { transformOrigin: '0 0' });
-      // Keep the same emblem fully opaque through the move. Swap layers only
-      // after the artwork is aligned and the background dissolve has finished.
-      handoff.to(openingEmblem, { ...landing, duration: .88, ease: 'power3.inOut' }, 0);
+      handoff.to(openingEmblem, { ...landing, duration: .68, ease: 'power3.inOut' }, 0)
+        .set(heroEmblem, { opacity: 1 }, .68)
+        .to(openingEmblem, { opacity: 0, duration: .09, ease: 'none' }, .68);
     } else {
-      handoff.to(openingEmblem, { scale: 1.12, opacity: 0, duration: .64, ease: 'power2.inOut' }, .16);
+      handoff.to(openingEmblem, { scale: 1.12, opacity: 0, duration: .64, ease: 'power2.inOut' }, .10);
     }
     // Release the dialog even if the browser throttles animation frames.
     handoffTimer = setTimeout(() => recoverFocus(false), 1500);
@@ -185,7 +185,7 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
     .from(find('.opening-sun'), { scale: .72, opacity: 0, duration: 1.05, ease: 'power2.out' }, .09)
     .from(find('.opening-emblem'), { xPercent: 34, yPercent: 8, rotate: 5, scale: 1.11, opacity: 0, duration: 1.22, ease: 'power4.out' }, .25)
     .from(screen.querySelectorAll('.opening-title span'), { yPercent: 109, rotate: 3, duration: .7, stagger: .068, ease: 'power4.out' }, .64)
-    .from([find('.opening-line'), find('.opening-tagline')], { y: 12, opacity: 0, duration: .5, stagger: .27, ease: 'power2.out' }, .53)
+    .from(find('.opening-tagline'), { y: 12, opacity: 0, duration: .5, ease: 'power2.out' }, .53)
     .to(fill, { scaleX: .92, duration: openingLength, ease: 'power2.inOut' }, 0)
     .call(() => {
       minimumElapsed = true;

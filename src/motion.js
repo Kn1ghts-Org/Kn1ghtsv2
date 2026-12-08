@@ -14,10 +14,9 @@ function animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening) {
   const outline = SplitText.create(hero.querySelectorAll('.hero-front .hero-letters'), { type: 'chars', aria: 'none', charsClass: 'split-glyph' });
   splits.push(title, outline);
   const glyphs = title.chars.flatMap((glyph, index) => [glyph, outline.chars[index]]);
-  const entrance = gsap.timeline({ delay: matchOpening ? .23 : 0, defaults: { ease: 'power4.out' } })
+  const entrance = gsap.timeline({ defaults: { ease: 'power4.out' } })
     .from(glyphs, { yPercent: 116, rotateX: -37, duration: .84, stagger: index => Math.floor(index / 2) * .024, clearProps: 'transform' }, 0)
-    .from('.hero-locator, .hero-location', { opacity: 0, y: 12, duration: .63, stagger: .07 }, .05)
-    .from('.hero-summary, .scroll-cue, .artifact-label', { opacity: 0, y: 16, duration: .68, stagger: .10 }, .22);
+    .from('.hero-summary', { opacity: 0, y: 16, duration: .68 }, .22);
   if (!matchOpening) entrance.from(rig, { opacity: 0, scale: .96, x: 18, duration: .88 }, .03);
 
   gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .55 } })
@@ -92,14 +91,20 @@ function animateSections(root, gsap, signal, splits) {
   for (const element of elements) {
     const split = SplitText.create(element, {
       type: 'lines', mask: 'lines', autoSplit: true,
-      onSplit: instance => gsap.from(instance.lines, {
-        yPercent: 102, duration: .77, stagger: .06, ease: 'power4.out',
-        scrollTrigger: { trigger: element, start: 'top 96%', once: true },
-      }),
+      onSplit(instance) {
+        for (const mask of instance.masks) {
+          mask.style.removeProperty('overflow');
+          mask.classList.add('reveal-mask');
+        }
+        return gsap.from(instance.lines, {
+          yPercent: 147, duration: .77, stagger: .06, ease: 'power4.out',
+          scrollTrigger: { trigger: element, start: 'top 96%', once: true },
+        });
+      },
     });
     splits.push(split);
   }
-  for (const element of root.querySelectorAll('.work-grid, .case-list, .result-table tbody, [data-stagger]')) {
+  for (const element of root.querySelectorAll('.work-grid, .result-table tbody, [data-stagger]')) {
     gsap.from(element.children, {
       opacity: 0, y: 24, duration: .65, ease: 'power3.out', stagger: .05, clearProps: 'opacity,transform',
       scrollTrigger: { trigger: element, start: 'top 96%', once: true },
@@ -112,11 +117,6 @@ function animateSections(root, gsap, signal, splits) {
       scrollTrigger: { trigger: seasonStats, start: 'top 88%', once: true },
     });
   }
-  for (const item of root.querySelectorAll('.case')) {
-    item.addEventListener('toggle', () => {
-      if (item.open) gsap.fromTo(item.querySelector('.case-content'), { y: -7, opacity: .25 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out', overwrite: true });
-    }, { signal });
-  }
   for (const member of root.querySelectorAll('.member')) {
     member.addEventListener('pointermove', event => {
       if (event.pointerType === 'touch') return;
@@ -127,29 +127,42 @@ function animateSections(root, gsap, signal, splits) {
   }
 }
 
-export function mountPage(root, gsap, reduceMotion, { matchOpening = false, settled = false } = {}) {
+export function mountPage(root, gsap, reduceMotion, { matchOpening = false, settled = false, openingFinished } = {}) {
   const controller = new AbortController();
   const { signal } = controller;
   const splits = [];
-  mountFieldPages(root, signal);
-  mountContact(root, gsap, signal, reduceMotion);
+  const home = root.dataset.barbaNamespace === 'home';
+  if (!home) {
+    mountFieldPages(root, signal);
+    mountContact(root, gsap, signal, reduceMotion);
+  }
   const context = gsap.context(() => {
-    for (const section of root.querySelectorAll('.water-section')) mountWater(section, gsap, reduceMotion, signal);
-    if (root.dataset.barbaNamespace === 'home') {
-      animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening);
-      animateAtlas(root, gsap, reduceMotion, signal);
-    }
-    if (!reduceMotion) {
-      if (!settled) animateSections(root, gsap, signal, splits);
-      const footer = document.querySelector('.footer-wordmark');
-      gsap.from(footer.children, {
-        yPercent: 42, opacity: .28, duration: .68, stagger: .034, ease: 'power3.out', clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: footer, start: 'top 98%', once: true },
-      });
-    }
+    if (home) animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening);
   }, root);
 
-  ScrollTrigger.refresh();
+  function mountSections() {
+    if (signal.aborted) return;
+    context.add(() => {
+      for (const section of root.querySelectorAll('.water-section')) mountWater(section, gsap, reduceMotion, signal);
+      if (home) animateAtlas(root, gsap, reduceMotion, signal);
+      if (!reduceMotion) {
+        if (!settled) animateSections(root, gsap, signal, splits);
+        const footer = document.querySelector('.footer-wordmark');
+        gsap.from(footer.children, {
+          yPercent: 42, opacity: .28, duration: .68, stagger: .034, ease: 'power3.out', clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: footer, start: 'top 98%', once: true },
+        });
+      }
+    });
+    ScrollTrigger.refresh();
+  }
+
+  if (openingFinished && home) {
+    // Let the revealed hero paint before preparing the lower-page canvases.
+    openingFinished.then(() => requestAnimationFrame(() => requestAnimationFrame(mountSections)));
+  } else {
+    mountSections();
+  }
   return () => {
     controller.abort();
     for (const split of splits) split.revert();

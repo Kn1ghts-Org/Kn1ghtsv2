@@ -14,7 +14,7 @@ GSAP handles the opening titles, hero artwork, typography, scroll scenes, and tr
 
 `src/network.js` contains the atlas profiles and positions. Its edges are an illustrative layout, not statements of team affiliations. `src/water.js` uses a damped height field for pointer and touch ripples.
 
-Competition entries and case files are in `fieldwork/index.html`. Roster copy, public links, and skills are in `team/index.html`.
+Competition entries and technical writeups are in `fieldwork/index.html`. Roster copy, public links, and skills are in `team/index.html`.
 
 ## Accounts and database
 

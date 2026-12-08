@@ -1,5 +1,5 @@
 const teams = [
-  { short: 'KN1GHTS', name: 'KN1GHTS', note: 'Chennai-based competitors and authors of the KN1GHTS case files.', url: 'https://ctf2026.hitcon.org/team/1090', source: 'HITCON scoreboard', position: [.49,.15], mobile: [.49,.12] },
+  { short: 'KN1GHTS', name: 'KN1GHTS', note: 'Chennai-based CTF competitors who share technical writeups.', url: 'https://ctf2026.hitcon.org/team/1090', source: 'HITCON scoreboard', position: [.49,.15], mobile: [.49,.12] },
   { short: 'DiceGang', name: 'DiceGang', note: 'The team behind DiceCTF, including its qualifiers and finals.', url: 'https://ctftime.org/team/109452/', source: 'CTFtime profile', position: [.20,.55], mobile: [.19,.32] },
   { short: 'perfect blue', name: 'perfect blue', note: 'An international team that publishes competition writeups.', url: 'https://ctftime.org/team/53802', source: 'CTFtime profile', position: [.62,.71], mobile: [.78,.37] },
   { short: 'Maple Mallard', name: 'Maple Mallard Magistrates', note: 'A collaboration between PPP, The Duck, and Maple Bacon.', url: 'https://ctftime.org/team/193591/', source: 'CTFtime profile', position: [.85,.38], mobile: [.26,.56] },

@@ -10,15 +10,12 @@ main[tabindex]:focus { outline: none; }
 .header-actions { gap: clamp(1rem,3.25vw,3.6rem); }
 .top-nav { gap: clamp(.85rem,2.15vw,2.45rem); white-space: nowrap; }
 .menu-links a { font-size: clamp(2.5rem, 6vw, 7.1rem); }
-.menu-links a:not([aria-current="page"]) span { visibility: hidden; }
 .menu-content { grid-template-columns: .78fr 1.6fr; gap: 2rem; }
-.footer-top { grid-template-columns: 2fr 1fr .76fr auto; }
 .page-curtain { position: fixed; z-index: 20; inset: 0; visibility: hidden; overflow: hidden; pointer-events: auto; }
 .curtain-blue, .curtain-paper { position: absolute; inset: 0; transform: translateY(101%); }
 .curtain-blue { background: #203fd4; }
 .curtain-paper { background: var(--curtain-ink, #ff9c5e); display: grid; place-items: center; overflow: hidden; }
 .curtain-paper::after { content: ''; position: absolute; inset: var(--gutter); border: 1px solid #21201f46; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #2e2d2b21 calc(25% - 1px) 25%); }
-.curtain-brand { position: absolute; top: calc(var(--gutter) + 1rem); left: calc(var(--gutter) + 1rem); }
 .curtain-title { font-size: clamp(3.5rem, 11vw, 13rem); font-weight: 900; letter-spacing: -.084em; line-height: .88; padding: .1em .12em; position: relative; z-index: 1; text-align: center; }
 
 .hero-art { inset: 7% -5% 6% 48%; }
@@ -36,10 +33,9 @@ main[tabindex]:focus { outline: none; }
   background: radial-gradient(ellipse at 70% 37%, #f5f9ff, transparent 75%), #d8e8fd;
   opacity: var(--atlas-open);
 }
-.method-title, .method-copy, .method .scene-label { opacity: clamp(0,calc(1 - 1.85 * var(--atlas-open)),1); }
+.method-title, .method-copy { opacity: clamp(0,calc(1 - 1.85 * var(--atlas-open)),1); }
 .method-visual { inset: 3% -2% 5% 12%; }
 .method-axis { opacity: calc(.18 * (1 - var(--atlas-open))); }
-.method .network-header .section-label { position: static; }
 .network { position: relative; color: #172651; isolation: isolate; }
 .network--morph { position: absolute; inset: 0; height: 100%; z-index: 5; opacity: clamp(0,calc((var(--atlas-open) - .05) * 1.5),1); }
 .network--morph[inert] { pointer-events: none; }
@@ -56,13 +52,12 @@ main[tabindex]:focus { outline: none; }
 .node-name { position: absolute; top: 50%; left: 70%; margin: .25rem 0 0 .08rem; padding: .16rem .37rem; font: 500 .7rem/1.15 var(--mono); letter-spacing: -.02em; white-space: nowrap; background: #f5f8ffcf; color: #172651; text-align: left; }
 .team-node:is(:hover,[aria-pressed="true"]) .node-name { background: #172651; color: #fffdf6; }
 .team-node:nth-child(4) .node-name, .team-node:nth-child(6) .node-name { left: auto; right: 70%; text-align: right; }
-.network-dock { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; align-items: end; padding: .75rem 0 0; border-top: 1px solid #2443a367; }
+.network-dock { padding: .75rem 0 0; border-top: 1px solid #2443a367; }
 .network--morph .network-dock { position: absolute; bottom: 5.6%; right: var(--gutter); left: var(--gutter); }
 .network-dock [data-node-detail] { display: grid; grid-template-columns: minmax(8rem,.9fr) minmax(16rem,1.8fr) auto; align-items: baseline; gap: .75rem 1rem; max-width: 53rem; }
 .network-dock strong { font-size: clamp(1.15rem,2.3vw,1.85rem); line-height: .99; letter-spacing: -.05em; }
 .network-dock p { font-size: .99rem; line-height: 1.27; }
 .network-dock a { align-self: start; white-space: nowrap; color: #1b3bb6; }
-.network-layout-note { color: #344871; text-align: right; }
 
 .home-notes { padding-block: clamp(3.6rem,7vw,8rem); background: #e5e9ff; }
 .home-notes .section-title em { color: #1d3cb7; }
@@ -80,13 +75,11 @@ main[tabindex]:focus { outline: none; }
 .member { --highlight-x: 54%; --highlight-y: 26%; position: relative; isolation: isolate; min-height: 20rem; padding: clamp(.9rem,1.9vw,1.9rem); border-radius: 1.35rem; overflow: hidden; border: 1px solid #fffef8; background: linear-gradient(149deg, #fffc 7%, color-mix(in srgb, var(--member-paper) 53%, transparent) 60%, #fcfdffdb), radial-gradient(ellipse at var(--highlight-x) var(--highlight-y), white 0%,transparent 57%); box-shadow: 0 12px 35px #1539691f, inset 0 0 0 1px #ffffffde, inset 1px 1px 9px #fff, inset -6px -6px 18px #3e72b014; backdrop-filter: blur(12px) saturate(1.38); transition: box-shadow .35s ease, translate .35s ease; }
 .member::before { position: absolute; z-index: -1; content: ''; pointer-events: none; inset: 13% -25% 6% 41%; border-radius: 41% 59% 27% 73% / 42% 31% 69% 58%; rotate: -28deg; background: linear-gradient(141deg,#fff1 8%,var(--member-paper),#fff9 57%,#fffb 71%, var(--member-paper) 85%); box-shadow: inset 6px 4px 13px #fff, inset -5px -5px 14px #4564a337, 0 4px 18px #445da735; opacity: .57; }
 .member:hover { translate: 0 -5px; box-shadow: 0 18px 40px #15396932, inset 0 0 0 1px white, inset 0 0 18px #ffffffdf; }
-.member-top { display: flex; justify-content: space-between; gap: .28rem; align-items: center; min-height: 3rem; margin-bottom: 2rem; }
-.member-monogram { border-radius: 45% 55% 56% 44% / 50% 49% 51% 50%; flex: 0 0 2.7rem; display: grid; place-items: center; height: 2.7rem; font-size: 1.16rem; font-weight: 860; letter-spacing: -.075em; color: var(--member-color); background: linear-gradient(151deg,#fff,var(--member-paper)); box-shadow: inset 0 0 0 1px #fff9, 0 4px 12px #24476731; }
-.member-top :is(a,.member-pending) { color: var(--member-color); font-size: .65rem; }
 .member h3 { font-size: clamp(1.65rem,2.75vw,3.7rem); font-weight: 890; line-height: .85; letter-spacing: -.08em; margin-bottom: .85rem; overflow-wrap: normal; }
 .member ul { display: flex; flex-wrap: wrap; gap: .35rem; }
 .member ul li { border-radius: 1.4rem; border: 1px solid #3145784a; background: #fff9; color: #252c3d; padding: .31rem .51rem; font-size: .73rem; line-height: 1.1; }
-.member p { margin-top: .9rem; font-size: .94rem; line-height: 1.32; }
+.member > a { margin-top: 1rem; color: var(--member-color); }
+.member p { margin-block: .9rem; font-size: .94rem; line-height: 1.32; }
 
 .access-page { min-height: 100svh; padding-top: calc(var(--nav-height) + clamp(2rem,6vw,6rem)); padding-bottom: clamp(3rem,7vw,7rem); display: grid; grid-template-columns: .98fr 1.02fr; align-items: center; gap: clamp(1rem,5vw,6rem); background: #ffe0c5; }
 .access-copy .section-title em { color: #9f381d; }
@@ -119,15 +112,13 @@ main[tabindex]:focus { outline: none; }
   .member { min-height: 17rem; }
   .member h3 { font-size: clamp(2.1rem,4.8vw,3.6rem); }
   .network-dock [data-node-detail] { grid-template-columns: minmax(7rem,.8fr) minmax(11rem,1.5fr) auto; gap: .6rem; }
-  .network-layout-note { display: none; }
 }
 @media (max-width: 760px) {
   .top-nav { display: none; }
   .menu-content { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 1.35rem; }
   .menu-links { grid-row: 1; }
   .menu-links a { font-size: clamp(2.1rem,9vw,4.1rem); }
-  .menu-links a span { font-size: .22em; }
-  .footer-top { grid-template-columns: 1fr 1fr auto; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-call { grid-column: 1 / -1; }
   .network--morph .node-field { top: 26%; left: var(--gutter); bottom: 23%; }
   .network--morph .network-dock { bottom: 4%; }
@@ -154,8 +145,6 @@ main[tabindex]:focus { outline: none; }
   .notes-folds article { min-height: 11rem; }
   .roster-cards { gap: .72rem; }
   .member { padding: .76rem; min-height: 15rem; border-radius: 1rem; }
-  .member-top { margin-bottom: 1.27rem; align-items: start; flex-direction: column; }
-  .member-monogram { width: 2.4rem; flex-basis: 2.4rem; }
   .member h3 { font-size: clamp(1.35rem,6.05vw,2.52rem); }
   .member p { font-size: .83rem; }
   .member ul li { font-size: .65rem; }
@@ -164,10 +153,8 @@ main[tabindex]:focus { outline: none; }
   .manual-body { grid-template-columns: 1fr; }
   .manual-index { position: static; }
   .footer-top { grid-template-columns: 1fr 1fr; }
-  .footer-top-link { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 355px) {
-  .home-water .ripple-button { bottom: 1.25rem; }
   .team-node:nth-child(5) .node-name { font-size: .54rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -175,7 +162,6 @@ main[tabindex]:focus { outline: none; }
   .method-stage { height: auto; min-height: 0; padding-top: max(34rem,84svh); }
   .method-visual { height: max(25rem,62svh); bottom: auto; }
   .method-title { top: calc(max(34rem,84svh) * .47); }
-  .method .scene-label { top: 1.7rem; }
   .method-copy { top: calc(max(34rem,84svh) - 9rem); bottom: auto; }
   .network--morph { position: relative; height: 40rem; background: #d8e8fd; opacity: 1; }
   .network--morph .node-field { min-height: 17rem; }

@@ -7,7 +7,6 @@
 }
 .season-record .section-title { font-size: clamp(3.1rem,9.55vw,10rem); word-spacing: .075em; }
 .season-record .section-title em, .recruitment-note h2 em { color: #982d19; }
-.season-record .section-top { flex-wrap: wrap; }
 .season-ledger {
   display: grid; grid-template-columns: minmax(0,1.75fr) minmax(14rem,1fr);
   gap: clamp(2rem,5vw,6rem); margin-top: clamp(1.5rem,5vw,4rem);
@@ -29,7 +28,7 @@
 .season-stats dt { font: 500 .8rem/1.25 var(--mono); }
 .season-stats dd { overflow: hidden; margin: 0; font-size: clamp(2rem,4.9vw,5.6rem); line-height: .98; font-weight: 865; letter-spacing: -.07em; }
 .season-stats dd span { display: block; padding-right: .1em; font-variant-numeric: tabular-nums; }
-.season-source { margin-top: 1.25rem; }
+.season-links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.25rem; }
 .archive-standfirst { max-width: 54ch; line-height: 1.55; font-size: clamp(1.06rem,1.35vw,1.2rem); margin-top: 1rem; }
 .recruitment-note {
   display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 1.4rem; align-items: end;
@@ -46,12 +45,11 @@
 .result-table tbody th { vertical-align: top; }
 .result-table tbody td { vertical-align: middle; }
 .result-table .result-note { max-width: 55ch; font-size: clamp(.96rem,1.2vw,1.12rem); font-weight: 455; letter-spacing: 0; line-height: 1.43; margin-top: .42rem; }
-.field-nav { flex-wrap: wrap; }
 .field-writeups { padding-block: clamp(3.5rem,7vw,7.5rem); background: #ffe4ba; }
 .field-writeups .section-title em { color: #a03620; }
 .archive-note-list { margin-top: 2rem; border-top: 1px solid #46301865; }
 .archive-note {
-  display: grid; grid-template-columns: minmax(7rem,.65fr) minmax(0,2.4fr) minmax(8rem,.75fr); gap: 1rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0,2.4fr) minmax(8rem,.75fr); gap: 1rem; align-items: start;
   padding-block: 1.4rem; border-bottom: 1px solid #46301865;
 }
 .archive-note h3 { font-size: clamp(1.45rem,3.2vw,3.35rem); line-height: 1; font-weight: 825; letter-spacing: -.055em; }

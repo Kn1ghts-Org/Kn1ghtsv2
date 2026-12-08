@@ -62,8 +62,8 @@ class SiteHeader extends HTMLElement {
       <dialog id="site-menu" class="menu-dialog" aria-label="Site menu">
         <div class="menu-top"><a class="brand" href="/" aria-label="KN1GHTS home">${wordmark}</a><button class="menu-toggle kicker" type="button" data-close autofocus>CLOSE <span aria-hidden="true">×</span></button></div>
         <div class="menu-content">
-          <div class="menu-extra"><span class="kicker">CHENNAI, INDIA</span><a href="mailto:${email}">${email}</a>${socials}</div>
-          <nav class="menu-links" aria-label="All pages">${navigation.map(item => `<a href="${item.url}" data-nav="${item.page}">${item.title}<span aria-hidden="true">Here</span></a>`).join('')}</nav>
+          <div class="menu-extra"><a href="mailto:${email}">${email}</a>${socials}</div>
+          <nav class="menu-links" aria-label="All pages">${navigation.map(item => `<a href="${item.url}" data-nav="${item.page}">${item.title}</a>`).join('')}</nav>
         </div>
       </dialog>`;
     const dialog = this.querySelector('dialog');
@@ -109,18 +109,17 @@ class SiteFooter extends HTMLElement {
         <div class="footer-top">
           <a class="footer-call" href="/contact/">Get in touch.</a>
           <div class="footer-links">
-            <span class="kicker">FIND KN1GHTS</span>
             ${socials}
             <a href="mailto:${email}">${email}</a>
             <a href="https://ctftime.org/team/453025">CTFtime roster</a><a href="https://ctftime.org/team/157907">CTFtime results</a>
           </div>
           <nav class="footer-links footer-map" aria-label="Footer">
             <a href="/fieldwork/">Fieldwork</a><a href="/fieldwork/#writeups">Writeups</a><a href="/team/">The team</a><a href="/security/">Security disclosure</a><a href="/login/">Account</a>
+            <a href="#top">Back to top</a>
           </nav>
-          <a class="footer-top-link text-link kicker" href="#top">BACK TO TOP</a>
         </div>
         <div class="footer-wordmark" aria-hidden="true">${Array.from('KN1GHTS', char => `<span${char === '1' ? ' class="brand-digit"' : ''}>${char}</span>`).join('')}</div>
-        <div class="footer-bottom kicker"><span>© ${new Date().getFullYear()} KN1GHTS</span><span>CHENNAI, INDIA</span></div>
+        <div class="footer-bottom kicker">© ${new Date().getFullYear()} KN1GHTS</div>
       </footer>`;
   }
 }
@@ -131,7 +130,7 @@ const header = document.querySelector('site-header');
 const curtain = document.createElement('div');
 curtain.className = 'page-curtain';
 curtain.setAttribute('aria-hidden', 'true');
-curtain.innerHTML = '<div class="curtain-blue"></div><div class="curtain-paper"><span class="curtain-brand kicker">KN1GHTS</span><span class="curtain-title"></span></div>';
+curtain.innerHTML = '<div class="curtain-blue"></div><div class="curtain-paper"><span class="curtain-title"></span></div>';
 document.body.append(curtain);
 
 let disposePage;

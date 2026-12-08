@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="KN1GHTS is a competitive capture-the-flag team from India. Explore the crew, competition results and original challenges.">
+  <meta name="description" content="KN1GHTS is a competitive capture-the-flag team from India. Explore the crew, competition results and technical writeups.">
   <link rel="icon" href="/assets/mark.png" type="image/png">
   <title>KN1GHTS — Break the Pattern</title>
 </head>
@@ -14,9 +14,6 @@
   <main id="main" data-barba="container" data-barba-namespace="home" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-locator kicker"><i></i> COMPETITIVE CYBERSECURITY · INDIA</div>
-      <div class="hero-location kicker">CHENNAI, INDIA <span>+05:30</span></div>
-
       <h1 id="hero-title" class="hero-title" aria-label="Break the pattern">
         <span class="hero-line" aria-hidden="true"><span class="hero-letters">BREAK THE</span></span>
         <span class="hero-line" aria-hidden="true"><span class="hero-letters">PATTERN<span class="hero-period">.</span></span></span>
@@ -34,16 +31,16 @@
       <div class="hero-bottom">
         <div class="hero-summary">
           <p>We’re an Indian cybersecurity team. We design and compete in Capture the Flag.</p>
-          <a href="#method" class="press">Begin the descent</a>
+          <div class="hero-actions">
+            <a href="#method" class="press">Begin the descent</a>
+            <a class="text-link" href="#film-strip">Results and writeups</a>
+          </div>
         </div>
-        <a class="scroll-cue kicker" href="#film-strip"><span class="scroll-glyph" aria-hidden="true"></span> JUMP TO FIELDWORK</a>
-        <div class="artifact-label kicker" aria-hidden="true"><span class="artifact-wave"></span><span>KN1GHTS EMBLEM</span></div>
       </div>
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
       <div class="method-stage" data-atlas-morph>
-        <div class="section-label scene-label kicker"><span class="square-mark"></span> THE METHOD</div>
         <div class="method-axis" aria-hidden="true"></div>
         <div class="method-visual" aria-hidden="true"><canvas class="sculpture" data-sculpture="helix"></canvas></div>
         <h2 class="method-title" id="method-title"><span class="method-line">FOLLOW</span><span class="method-line">THE SIGNAL<span class="auburn">.</span></span></h2>
@@ -54,18 +51,16 @@
         </div>
         <section class="network network--morph" data-network aria-label="CTF team atlas" inert>
           <header class="network-header">
-            <span class="kicker section-label"><span class="square-mark"></span> CTF TEAM ATLAS</span>
             <h2>Beyond<br> our flag<span>.</span></h2>
           </header>
           <div class="node-field"><canvas class="network-canvas" aria-hidden="true"></canvas><div class="node-buttons"></div></div>
-          <div class="network-dock"><div data-node-detail aria-live="polite"></div><span class="network-layout-note kicker">SELECT ANY VERTEX</span></div>
+          <div class="network-dock"><div data-node-detail aria-live="polite"></div></div>
         </section>
       </div>
     </section>
 
 
     <section class="season-record section-pad" id="season" aria-labelledby="season-title">
-      <div class="section-top"><p class="section-label kicker"><span class="square-mark"></span> 2026 SEASON RECORD</p><a class="text-link kicker" href="/fieldwork/#results">FULL COMPETITION RECORD</a></div>
       <h2 class="section-title reveal" id="season-title">Four first places<br> <em>in 2026.</em></h2>
       <div class="season-ledger">
         <ol class="season-wins" aria-label="First-place finishes" data-stagger>
@@ -80,26 +75,29 @@
           <div><dt>h4ckc0n 2026</dt><dd><span>2nd</span></dd></div>
         </dl>
       </div>
-      <a class="text-link kicker season-source" href="https://ctftime.org/team/157907">CTFTIME SEASON RECORD · :!KN^GHTS</a>
+      <div class="season-links">
+        <a class="text-link" href="/fieldwork/#results">Full competition record</a>
+        <a class="text-link" href="https://ctftime.org/team/157907">CTFtime season record · :!KN^GHTS</a>
+      </div>
     </section>
 
     <section class="work section-pad" id="film-strip" aria-labelledby="work-title">
-      <div class="section-top"><div class="section-label kicker"><span class="square-mark"></span> THE ARCHIVE</div><a class="text-link kicker" href="/fieldwork/#writeups">READ OUR WRITEUPS</a></div>
       <h2 class="section-title reveal" id="work-title">Out in<br> the <em>field.</em></h2>
       <div class="work-grid">
         <a class="work-entry" href="/fieldwork/#results">
-          <div class="work-art signal-art" aria-hidden="true"><div class="signal-art-overlay"></div><div class="signal-caption kicker">COMPETITION LOG</div><div class="work-art-type">FIELD<br>NOTES<span>.</span></div></div>
-          <div class="work-caption"><span>Competition results</span><span class="kicker">SCOREBOARD</span></div>
+          <div class="work-art signal-art" aria-hidden="true"><div class="signal-art-overlay"></div><div class="work-art-type">CTF<br>RESULTS<span>.</span></div></div>
+          <div class="work-caption">Competition results</div>
         </a>
-        <a class="work-entry work-entry--case" href="/fieldwork/#challenges">
-          <div class="work-art case-art" aria-hidden="true"><div class="case-grid"></div><div class="case-stamp kicker">KN1GHTS / ORIGINALS</div><div class="case-paper"><span>THE</span><strong>CASE<br>FILES.</strong></div><div class="case-bars"></div></div>
-          <div class="work-caption"><span>Original challenges</span><span class="kicker">CASE FILES</span></div>
+        <a class="work-entry work-entry--writeups" href="/fieldwork/#writeups">
+          <div class="work-art writeup-art" aria-hidden="true">
+            <div class="writeup-sheet">FIELD<br>NOTES.</div>
+          </div>
+          <div class="work-caption">Technical writeups</div>
         </a>
       </div>
     </section>
 
     <section class="home-notes section-pad" id="about" aria-labelledby="notes-title">
-      <p class="section-label kicker"><span class="square-mark"></span> WHAT DRIVES US</p>
       <h2 class="section-title reveal" id="notes-title">Pressure reveals<br> the <em>pattern.</em></h2>
       <p class="archive-standfirst">A cybersecurity organization focused on designing and conducting Capture The Flag (CTF) competitions — hands-on challenges across web security, cryptography, digital forensics, OSINT, reverse engineering, networking, and ethical hacking. A team forged through competition, focused on understanding how systems fail — and how to make them stronger.</p>
       <div class="notes-folds" data-stagger>
@@ -112,15 +110,15 @@
     <section class="water-section home-water" id="team" aria-labelledby="team-title">
       <canvas class="water-canvas" aria-hidden="true"></canvas>
       <div class="water-content">
-        <div class="section-label kicker"><span class="square-mark"></span> THE TEAM</div>
         <h2 class="water-title reveal" id="team-title">Hunt<br> <em>together.</em></h2>
-        <div class="water-description"><p>Competitors, researchers and builders.<br>Seven members, working the problem together.</p><a class="press press--ink" href="/team/#roster">Meet the crew</a></div>
-        <button class="ripple-button kicker" type="button"><span class="ripple-icon" aria-hidden="true">≈</span> MAKE A RIPPLE</button>
+        <div class="water-description"><p>Competitors, researchers and builders.<br>Seven members, working the problem together.</p>
+          <div class="water-actions"><a class="press press--ink" href="/team/#roster">Meet the crew</a><button class="ripple-button kicker" type="button"><span class="ripple-icon" aria-hidden="true">≈</span> MAKE A RIPPLE</button></div>
+        </div>
       </div>
     </section>
 
     <section class="recruitment-note section-pad" aria-labelledby="recruitment-title">
-      <div><p class="section-label kicker"><span class="square-mark"></span> RECRUITMENT STATUS</p><h2 class="reveal" id="recruitment-title">The gate is closed.<br> <em>For now.</em></h2></div>
+      <h2 class="reveal" id="recruitment-title">The gate is closed.<br> <em>For now.</em></h2>
       <div><p>KN1GHTS is not currently accepting applications. Follow the team’s public updates for the next recruitment campaign.</p><a class="press" href="https://www.linkedin.com/company/kn1ghts/">Follow KN1GHTS</a></div>
     </section>
   </main>

@@ -14,10 +14,8 @@
 .contact-sheet::before {
   position: absolute; content: ''; inset: -.5rem -.5rem .35rem .35rem; border: 1px dashed #1c3b7f30; pointer-events: none;
 }
-.contact-sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .8rem; margin-bottom: 1.15rem; border-bottom: 1px dashed #243b7a70; }
+.contact-sheet-head { padding-bottom: .8rem; margin-bottom: 1.15rem; border-bottom: 1px dashed #243b7a70; }
 .contact-sheet-head h2 { font-size: clamp(2.1rem,4.5vw,4.55rem); font-weight: 870; letter-spacing: -.07em; line-height: .9; }
-.contact-stamp { font-size: clamp(1.05rem,3vw,1.9rem); font-weight: 850; line-height: 1; padding: .25em; border: 1px solid currentColor; color: #1f40c5; transform: rotate(9deg); white-space: nowrap; }
-.contact-stamp span { color: #c63d24; }
 .contact-form, .contact-form label { display: grid; gap: .85rem; }
 .contact-form label { gap: .35rem; font-weight: 700; }
 .contact-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .95rem; }
