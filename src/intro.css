@@ -158,7 +158,7 @@ html:has(.opening[open]), body:has(.opening[open]) { overflow: hidden; }
   paint-order: stroke fill;
   text-shadow: .038em .058em #152447;
 }
-.opening-title span { display: inline-block; }
+.opening-title > span { display: inline-block; visibility: hidden; }
 .opening-title .opening-digit { color: #ff9c4c; }
 .opening-tagline {
   display: block;

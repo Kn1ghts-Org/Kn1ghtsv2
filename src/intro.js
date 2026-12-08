@@ -184,7 +184,9 @@ export function playOpening(gsap, destination, onEnter, motionPreference) {
     .from(find('.opening-ink-panel'), { xPercent: -101, duration: .59, ease: 'power3.out' }, .08)
     .from(find('.opening-sun'), { scale: .72, opacity: 0, duration: 1.05, ease: 'power2.out' }, .09)
     .from(find('.opening-emblem'), { xPercent: 34, yPercent: 8, rotate: 5, scale: 1.11, opacity: 0, duration: 1.22, ease: 'power4.out' }, .25)
-    .from(screen.querySelectorAll('.opening-title span'), { yPercent: 109, rotate: 3, duration: .7, stagger: .068, ease: 'power4.out' }, .64)
+    .fromTo(screen.querySelectorAll('.opening-title > span'),
+      { yPercent: 155, rotate: 3, visibility: 'hidden' },
+      { yPercent: 0, rotate: 0, visibility: 'visible', duration: .7, stagger: .068, ease: 'power4.out' }, .64)
     .from(find('.opening-tagline'), { y: 12, opacity: 0, duration: .5, ease: 'power2.out' }, .53)
     .to(fill, { scaleX: .92, duration: openingLength, ease: 'power2.inOut' }, 0)
     .call(() => {
