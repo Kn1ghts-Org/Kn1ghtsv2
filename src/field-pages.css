@@ -2,9 +2,9 @@
 
 .page-curtain[data-motion] .curtain-paper,
 .page-curtain[data-motion] .curtain-blue { transform: translateX(105%); }
-.page-curtain[data-motion="curl"] .curtain-paper { background: linear-gradient(105deg,#762f11ab,transparent 13%, #ffe3ad91 34%,transparent 54%,#832d138c 98%), var(--curtain-ink); }
+.page-curtain[data-motion="curl"] .curtain-paper { background: linear-gradient(105deg,#762f11ab,transparent 13%, #ffe3ad91 34%,transparent 54%,#832d138c 98%), var(--curtain-surface, var(--curtain-ink)); }
 .page-curtain[data-motion="curl"] .curtain-paper::after { border-radius: .25rem; }
-.page-curtain[data-motion="slide"] .curtain-paper { background: linear-gradient(90deg,#ffffff25 0 14%, transparent 14% 86%,#25213920 86%), var(--curtain-ink); }
+.page-curtain[data-motion="slide"] .curtain-paper { background: linear-gradient(90deg,#ffffff25 0 14%, transparent 14% 86%,#25213920 86%), var(--curtain-surface, var(--curtain-ink)); }
 
 .bulletin-head, .weekly-head {
   padding-top: calc(var(--nav-height) + clamp(2.8rem, 7vw, 7rem));
@@ -26,6 +26,8 @@
 }
 .bulletin-band p { font-weight: 660; }
 .event-board, .weekly-board { padding-block: clamp(2.3rem, 6vw, 6rem); }
+.method-events .bulletin-head { padding-top: clamp(2.4rem, 5vw, 5rem); }
+.method-events .event-board { padding-top: clamp(1.8rem, 3.5vw, 3.4rem); }
 .mini-heading { font-size: clamp(2rem, 4.1vw, 4rem); line-height: .97; font-weight: 860; letter-spacing: -.065em; }
 .event-list { margin-top: 1.5rem; display: grid; gap: 1rem; }
 .ticket {
@@ -39,7 +41,7 @@
 }
 .ticket--empty { grid-template-columns: 1fr; }
 .ticket-copy { padding: clamp(1.15rem, 3vw, 2.6rem); display: grid; gap: .7rem; }
-.ticket-copy h3 { font-size: clamp(1.48rem, 3.3vw, 3rem); letter-spacing: -.045em; line-height: .98; }
+.ticket-copy :is(h3, h4) { margin: 0; font-size: clamp(1.48rem, 3.3vw, 3rem); letter-spacing: -.045em; line-height: .98; }
 .ticket-copy p { white-space: pre-wrap; line-height: 1.45; }
 .weekly-head { background: #dbe4ff; }
 .weekly-head::after {

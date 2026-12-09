@@ -2,7 +2,6 @@ import { mountContact } from './contact.js';
 import { mountFieldPages } from './field-pages.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { mountNetwork } from './network.js';
 import { mountWater } from './water.js';
 
 function animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening) {
@@ -41,44 +40,47 @@ function animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening) {
   hero.addEventListener('pointerleave', () => { tiltX(0); tiltY(0); shift(0); }, { signal });
 }
 
-function animateAtlas(root, gsap, reduceMotion, signal) {
-  const stage = root.querySelector('[data-atlas-morph]');
-  const network = stage.querySelector('[data-network]');
-  const updateGraph = mountNetwork(network, { morph: !reduceMotion, signal });
-  const animation = { progress: 0 };
+function animateMethod(root, gsap, reduceMotion, signal) {
+  const method = root.querySelector('.method');
+  const stage = method.querySelector('.method-stage');
+  const events = method.querySelector('.method-events');
   const visual = stage.querySelector('.method-visual');
-  let helix;
+  const animation = { progress: 0 };
   const clamp = gsap.utils.clamp(0, 1);
   const ease = gsap.parseEase('power2.inOut');
+  let helix;
+
   function draw() {
     const p = animation.progress;
-    const open = clamp((p - .27) / .56);
-    updateGraph(ease(open));
-    stage.style.setProperty('--atlas-open', open);
-    visual.style.opacity = 1 - clamp((p - .51) / .25);
+    stage.style.setProperty('--method-reveal', ease(clamp((p - .23) / .63)));
+    visual.style.opacity = 1 - ease(clamp((p - .46) / .45));
     if (helix) {
       helix.y = -.68 + p * 4.2;
       helix.scale = .92 + Math.sin(p * 2.9) * .42;
       helix.z = -.47 + p * .49;
       helix.offset = p * .35;
-      helix.enabled = p < .76;
+      helix.enabled = p < .91;
     }
   }
 
   if (!reduceMotion) {
+    method.classList.add('method--scrub');
     gsap.to(animation, {
       progress: 1, ease: 'none', onUpdate: draw,
-      scrollTrigger: { trigger: stage.parentElement, start: 'top top', end: 'bottom bottom', scrub: .42 },
+      scrollTrigger: { trigger: events, start: 'top 135%', end: 'top 8%', scrub: .42 },
     });
-    gsap.from('.method-line', {
+    gsap.from(stage.querySelectorAll('.method-line'), {
       xPercent: -12, opacity: .3, ease: 'power2.out',
       scrollTrigger: { trigger: stage, start: 'top 85%', end: 'top 20%', scrub: .42 },
     });
+    signal.addEventListener('abort', () => {
+      method.classList.remove('method--scrub');
+      stage.style.removeProperty('--method-reveal');
+      visual.style.removeProperty('opacity');
+    }, { once: true });
     draw();
-  } else {
-    stage.style.removeProperty('--atlas-open');
-    visual.style.removeProperty('opacity');
   }
+
   import('./sculpture.js').then(({ mountSculpture }) => {
     if (signal.aborted) return;
     helix = mountSculpture(visual.querySelector('canvas'), gsap, reduceMotion, signal);
@@ -117,14 +119,6 @@ function animateSections(root, gsap, signal, splits) {
       scrollTrigger: { trigger: seasonStats, start: 'top 88%', once: true },
     });
   }
-  for (const member of root.querySelectorAll('.member')) {
-    member.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      const bounds = member.getBoundingClientRect();
-      member.style.setProperty('--highlight-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
-      member.style.setProperty('--highlight-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`);
-    }, { passive: true, signal });
-  }
 }
 
 export function mountPage(root, gsap, reduceMotion, { matchOpening = false, settled = false, openingFinished } = {}) {
@@ -132,10 +126,8 @@ export function mountPage(root, gsap, reduceMotion, { matchOpening = false, sett
   const { signal } = controller;
   const splits = [];
   const home = root.dataset.barbaNamespace === 'home';
-  if (!home) {
-    mountFieldPages(root, signal);
-    mountContact(root, gsap, signal, reduceMotion);
-  }
+  mountFieldPages(root, signal);
+  if (!home) mountContact(root, gsap, signal, reduceMotion);
   const context = gsap.context(() => {
     if (home) animateEmblem(root, gsap, reduceMotion, signal, splits, matchOpening);
   }, root);
@@ -144,7 +136,7 @@ export function mountPage(root, gsap, reduceMotion, { matchOpening = false, sett
     if (signal.aborted) return;
     context.add(() => {
       for (const section of root.querySelectorAll('.water-section')) mountWater(section, gsap, reduceMotion, signal);
-      if (home) animateAtlas(root, gsap, reduceMotion, signal);
+      if (home) animateMethod(root, gsap, reduceMotion, signal);
       if (!reduceMotion) {
         if (!settled) animateSections(root, gsap, signal, splits);
         const footer = document.querySelector('.footer-wordmark');

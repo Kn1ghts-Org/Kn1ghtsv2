@@ -7,6 +7,7 @@ import './intro.css';
 import './field-pages.css';
 import './contact.css';
 import './archive.css';
+import './theme.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -55,6 +56,9 @@ class SiteHeader extends HTMLElement {
           <a class="brand" href="/" aria-label="KN1GHTS home">${wordmark}</a>
           <div class="header-actions">
             <nav class="top-nav kicker" aria-label="Primary">${navigation.filter(item => item.primary).map(item => `<a href="${item.url}" data-nav="${item.page}">${item.title.toUpperCase()}</a>`).join('')}</nav>
+            <button class="theme-switch" type="button" role="switch" aria-label="Dark theme" aria-checked="false">
+              <span class="theme-switch-track" aria-hidden="true"><span>☀︎</span><span>☾</span></span>
+            </button>
             <button class="menu-toggle kicker" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">MENU <i class="menu-icon" aria-hidden="true"></i></button>
           </div>
         </div>
@@ -127,6 +131,12 @@ class SiteFooter extends HTMLElement {
 customElements.define('site-header', SiteHeader);
 customElements.define('site-footer', SiteFooter);
 const header = document.querySelector('site-header');
+const themeSwitch = header.querySelector('.theme-switch');
+const themeMeta = document.head.querySelector('meta[name="theme-color"]') ?? document.createElement('meta');
+const lightThemeColor = themeMeta.content || '#f7f5ed';
+themeMeta.name = 'theme-color';
+if (!themeMeta.isConnected) document.head.append(themeMeta);
+
 const curtain = document.createElement('div');
 curtain.className = 'page-curtain';
 curtain.setAttribute('aria-hidden', 'true');
@@ -140,7 +150,47 @@ let pendingCover = false;
 let contactFlight;
 let curtainStyle = 'normal';
 let slideDirection = 1;
+let themeTransition;
 header.update(initialRoot.dataset.barbaNamespace);
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+function applyTheme(theme, persist = false) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeSwitch.setAttribute('aria-checked', String(dark));
+  themeMeta.content = dark ? '#141821' : lightThemeColor;
+  if (persist) {
+    try { localStorage.setItem('kn1ghts-theme', theme); } catch {}
+  }
+}
+
+async function changeTheme(theme) {
+  const root = document.documentElement;
+  root.classList.add('theme-rippling');
+  try {
+    const transition = document.startViewTransition(() => applyTheme(theme, true));
+    // A skipped capture still runs the update callback.
+    transition.ready.catch(() => {});
+    await transition.finished;
+  } finally {
+    root.classList.remove('theme-rippling');
+  }
+}
+
+themeSwitch.addEventListener('click', async () => {
+  if (themeTransition || barba.transitions.isRunning) return;
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  if (motionPreference.matches || !document.startViewTransition) {
+    applyTheme(theme, true);
+    return;
+  }
+  themeTransition = changeTheme(theme);
+  try {
+    await themeTransition;
+  } finally {
+    themeTransition = undefined;
+  }
+});
 
 function updateBody(root) {
   document.body.dataset.page = root.dataset.barbaNamespace;
@@ -215,7 +265,18 @@ function scrollDestination(data) {
 }
 
 function startInitialPage(options) {
-  if (initialRoot.isConnected && !disposePage && !pendingCover) mount(initialRoot, options);
+  if (!initialRoot.isConnected || disposePage || pendingCover) return;
+  mount(initialRoot, options);
+  if (initialRoot.dataset.barbaNamespace === 'team' && location.hash === '#roster') {
+    // Let the browser finish its fragment scroll before aligning the styled roster.
+    const alignRoster = () => requestAnimationFrame(() => {
+      if (initialRoot.isConnected && !initialRoot.hidden && location.hash === '#roster') {
+        initialRoot.querySelector('#roster').scrollIntoView({ block: 'start' });
+      }
+    });
+    if (document.readyState === 'complete') alignRoster();
+    else window.addEventListener('load', alignRoster, { once: true });
+  }
 }
 
 if (!playOpening(gsap, initialRoot, startInitialPage, motionPreference)) {
@@ -229,6 +290,7 @@ barba.init({
   transitions: [{
     name: 'field-ticket',
     async leave(data) {
+      if (themeTransition) await themeTransition;
       if (data.current.url.href) positionMap.set(data.current.url.href, window.scrollY);
       header.closeMenu();
       if (!motionPreference.matches) {

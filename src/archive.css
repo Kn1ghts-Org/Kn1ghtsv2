@@ -40,8 +40,6 @@
 }
 .recruitment-note > div:last-child { max-width: 27rem; }
 .recruitment-note div > p:not(.kicker) { margin-bottom: 1.2rem; line-height: 1.5; }
-.roster-cards .member h3 { font-size: clamp(1.75rem,2.9vw,3.65rem); overflow-wrap: anywhere; }
-.roster-cards .member p { overflow-wrap: anywhere; }
 .result-table tbody th { vertical-align: top; }
 .result-table tbody td { vertical-align: middle; }
 .result-table .result-note { max-width: 55ch; font-size: clamp(.96rem,1.2vw,1.12rem); font-weight: 455; letter-spacing: 0; line-height: 1.43; margin-top: .42rem; }
