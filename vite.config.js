@@ -15,12 +15,19 @@ const openingHead = {
     return [
       {
         tag: 'style',
-        children: 'html.opening-pending::before{content:"";position:fixed;inset:0;z-index:1000;background:#f7f5ed}',
+        children: `
+          html.opening-pending::before { content: ""; position: fixed; inset: 0; z-index: 1000; background: #f7f5ed; }
+          html[data-theme="dark"] { background: #141821; color-scheme: dark; }
+          html[data-theme="dark"].opening-pending::before { background: #141821; }
+        `,
         injectTo: 'head-prepend',
       },
       {
         tag: 'script',
         children: `
+          try {
+            if (localStorage.getItem('kn1ghts-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+          } catch {}
           try {
             const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (!reduceMotion && !sessionStorage.getItem('kn1ghts-opening-seen')) {

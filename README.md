@@ -1,6 +1,6 @@
 # KN1GHTS
 
-This static site contains Home, Crew, Fieldwork, CTF Atlas, Field Manual, and Access.
+This static site contains Home, Crew, Fieldwork, Events, Field Manual, and Access.
 
 ```sh
 npm ci
@@ -12,7 +12,7 @@ The build is written to `dist/`. Serve it with directory indexes enabled.
 
 GSAP handles the opening titles, hero artwork, typography, scroll scenes, and transitions. The opening plays once per tab session and can be skipped. Barba preserves the header and footer between internal routes and releases page-specific listeners and rendering loops on exit. The helix is generated from ribbon geometry in `src/sculpture.js` and uses a Canvas renderer when WebGL is unavailable. The opening and hero share the supplied KN1GHTS emblem. The hero emblem responds to pointer and scroll input.
 
-`src/network.js` contains the atlas profiles and positions. Its edges are an illustrative layout, not statements of team affiliations. `src/water.js` uses a damped height field for pointer and touch ripples.
+The home page helix hands off to the same public event feed used by the Events page. `src/water.js` uses a damped height field for pointer and touch ripples.
 
 Competition entries and technical writeups are in `fieldwork/index.html`. Roster copy, public links, and skills are in `team/index.html`.
 

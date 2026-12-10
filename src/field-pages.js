@@ -59,13 +59,19 @@ const ticketDate = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', 
 
 function mountEvents(root, signal) {
   const list = root.querySelector('[data-event-list]');
-  const empty = root.querySelector('[data-event-empty]');
   const panel = root.querySelector('[data-events-editor]');
+  const titleTag = root.dataset.barbaNamespace === 'home' ? 'h4' : 'h3';
   async function refresh() {
     try {
       const { events } = await api('events', signal);
       if (!events.length) {
-        list.replaceChildren(empty.content.cloneNode(true));
+        list.innerHTML = `
+          <div class="ticket ticket--empty">
+            <div class="ticket-copy">
+              <${titleTag}>No events announced</${titleTag}>
+              <p>The next KN1GHTS event will appear here once it’s confirmed. See our <a class="text-link" href="/fieldwork/#results">past competition results</a>.</p>
+            </div>
+          </div>`;
         return;
       }
       list.replaceChildren(...events.map(event => {
@@ -73,7 +79,7 @@ function mountEvents(root, signal) {
         const date = element('time', ticketDate.format(event.starts), 'ticket-stub');
         date.dateTime = new Date(event.starts).toISOString();
         const copy = element('div', '', 'ticket-copy');
-        copy.append(element('p', eventDate.format(event.starts) + ' IST · ' + event.venue, 'kicker'), element('h3', event.title), element('p', event.description));
+        copy.append(element('p', eventDate.format(event.starts) + ' IST · ' + event.venue, 'kicker'), element(titleTag, event.title), element('p', event.description));
         if (event.link) {
           const registration = element('a', 'Register for event', 'text-link');
           registration.href = event.link;
@@ -85,8 +91,9 @@ function mountEvents(root, signal) {
     } catch (error) { if (!signal.aborted) list.textContent = error.message; }
   }
   void refresh();
+  if (!panel) return;
   api('account', signal).then(account => { panel.hidden = !account.editor; }).catch(() => {});
-  const form = root.querySelector('[data-publish-event]');
+  const form = panel.querySelector('[data-publish-event]');
   onSubmit(form, signal, async (data, status) => {
     await api('events', signal, { ...data, starts: Date.parse(data.starts + ':00+05:30') });
     form.reset();
@@ -201,7 +208,7 @@ function mountAccount(root, signal) {
 
 export function mountFieldPages(root, signal) {
   const page = root.dataset.barbaNamespace;
-  if (page === 'events') mountEvents(root, signal);
+  if (root.querySelector('[data-event-list]')) mountEvents(root, signal);
   if (page === 'weekly') mountWeekly(root, signal);
   if (['access', 'login', 'register'].includes(page)) mountAccount(root, signal);
 }
