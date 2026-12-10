@@ -14,8 +14,10 @@ import { SplitText } from 'gsap/SplitText';
 import barba from '@barba/core';
 import { mountPage } from './motion.js';
 import { playOpening } from './intro.js';
+import { inject } from '@vercel/analytics';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+inject();
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const navigation = [
   { page: 'home', title: 'Home', url: '/', color: '#f78d58' },
