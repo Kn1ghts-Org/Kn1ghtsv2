@@ -16,6 +16,7 @@
     "@simplewebauthn/browser": "13.3.0",
     "@simplewebauthn/server": "13.3.3",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "gsap": "3.13.0",
     "three": "0.178.0"
   },

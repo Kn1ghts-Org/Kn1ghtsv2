@@ -15,9 +15,11 @@ import barba from '@barba/core';
 import { mountPage } from './motion.js';
 import { playOpening } from './intro.js';
 import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 inject();
+injectSpeedInsights();
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const navigation = [
   { page: 'home', title: 'Home', url: '/', color: '#f78d58' },
